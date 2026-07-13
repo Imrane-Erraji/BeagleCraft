@@ -1,0 +1,34 @@
+require("dotenv").config();
+const express = require("express");
+const path = require("path");
+const cors = require("cors");
+const cookieParser = require("cookie-parser");
+const helmet = require("helmet");
+const ratelimiter = require("express-rate-limit");
+
+const limiter = ratelimiter({
+  windowMs: 15 * 60 * 1000, // 15 mins
+  max: 100,
+  message: "Bro chill, too many requests! 🐌",
+});
+
+const app = express();
+app.use(
+  cors({
+    origin: "http://127.0.0.1:5500", // or the port your frontend uses
+    credentials: true,
+  }),
+);
+app.use(helmet());
+app.use(cookieParser());
+app.use(express.json());
+app.use(limiter);
+
+app.use("/test", require("./routes/test"));
+
+app.use((err, req, res, next) => {
+  console.error(err.stack);
+  res.status(500).json({ error: "Something broke internally! 🛠️" });
+});
+
+module.exports = app;
