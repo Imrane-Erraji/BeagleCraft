@@ -2,6 +2,7 @@ const jwt = require("jsonwebtoken");
 const GetUuid = require("../middleware/Player/GetUuid");
 const CheckOnline = require("../middleware/Player/CheckOnline");
 const SendMessage = require("../middleware/Player/SendMsg");
+const { registerPlayer, checkPlayer } = require("../middleware/Db/db");
 
 const JWT_SECRET = process.env.JWT_SECRET || "123456";
 const SERVERTAP_URL = process.env.SERVERTAP_URL || "http://localhost:4567/v1";
@@ -99,6 +100,10 @@ exports.verify = async (req, res) => {
         expiresIn: "30d",
       },
     );
+
+    if (!checkPlayer(uuid)) {
+      registerPlayer(uuid, pending.username);
+    }
 
     res.cookie("token", token, {
       httpOnly: true,
