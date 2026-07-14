@@ -6,6 +6,10 @@ const cookieParser = require("cookie-parser");
 const helmet = require("helmet");
 const ratelimiter = require("express-rate-limit");
 
+// Route imports
+const authRoutes = require("./routes/auth");
+const statsRoutes = require("./routes/stats");
+
 const limiter = ratelimiter({
   windowMs: 15 * 60 * 1000, // 15 mins
   max: 100,
@@ -24,7 +28,9 @@ app.use(cookieParser());
 app.use(express.json());
 app.use(limiter);
 
-app.use("/test", require("./routes/test"));
+// Routes
+app.use("/api/auth", authRoutes);
+app.use("/api/stats", statsRoutes);
 
 app.use((err, req, res, next) => {
   console.error(err.stack);
