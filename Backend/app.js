@@ -9,6 +9,7 @@ const ratelimiter = require("express-rate-limit");
 // Route imports
 const authRoutes = require("./routes/auth");
 const statsRoutes = require("./routes/stats");
+const leaderboardRoutes = require("./routes/leaderboard");
 
 const limiter = ratelimiter({
   windowMs: 15 * 60 * 1000, // 15 mins
@@ -31,6 +32,7 @@ app.use(limiter);
 // Routes
 app.use("/api/auth", authRoutes);
 app.use("/api/stats", statsRoutes);
+app.use("/api/leaderboard", leaderboardRoutes);
 
 app.use((err, req, res, next) => {
   console.error(err.stack);

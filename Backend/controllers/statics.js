@@ -1,8 +1,15 @@
 const parse = require("../middleware/Player/stats/ParsePAPI");
 const axios = require("axios");
+const abbreviate = require("number-abbreviate");
+const format = require("../middleware/formater");
 
-// Make sure to define this in your environment variables
 const API_KEY = process.env.SERVERTAP_KEY || "123456";
+const SERVERTAP_URL = process.env.SERVERTAP_URL || "http://localhost:4567/v1";
+
+function cmToKm(cm) {
+  const km = cm / 100000;
+  return `${km.toFixed(2)}km`;
+}
 
 const formatMinutes = (totalMinutes) => {
   const mins = Number(totalMinutes);
@@ -32,11 +39,12 @@ module.exports = async (req, res) => {
       dragonKills,
       witherKills,
       wardenKills,
+      balance,
       aviate,
       walk,
       timeSinceDeath,
     ] = await Promise.all([
-      axios.get(`http://localhost:4567/v1/players/${uuid}`, {
+      axios.get(`${SERVERTAP_URL}/players/${uuid}`, {
         headers: {
           accept: "application/json",
           key: API_KEY,
@@ -49,6 +57,7 @@ module.exports = async (req, res) => {
       parse(uuid, "%statistic_kill_entity:ender_dragon%"),
       parse(uuid, "%statistic_kill_entity:wither%"),
       parse(uuid, "%statistic_kill_entity:warden%"),
+      parse(uuid, "%vault_eco_balance%"),
       parse(uuid, "%statistic_aviate_one_cm%"),
       parse(uuid, "%statistic_walk_one_cm%"),
       parse(uuid, "%statistic_minutes_since_death%"),
@@ -58,9 +67,10 @@ module.exports = async (req, res) => {
     const numericKills = Number(kills) || 0;
     const kdr = numericDeaths > 0 ? numericKills / numericDeaths : numericKills;
 
+    formatedbalance = format("balance", balance);
+
     const bossKills =
       Number(witherKills) + Number(wardenKills) + Number(dragonKills);
-    const balance = playerResponse.balance;
     const distance = Number(aviate) + Number(walk);
 
     return res.status(200).json({
@@ -71,10 +81,10 @@ module.exports = async (req, res) => {
         kdratio: kdr.toFixed(2), // Format KDR to 2 decimal places
         killedmobs: Number(mobKills) || 0,
         killedbosses: bossKills,
-        balance,
-        distance,
-        playtime: formatMinutes(playtime),
-        timesincedeath: formatMinutes(timeSinceDeath),
+        balance: `${format("balance", balance)}`,
+        distance: format("distance", distance),
+        playtime: format("time", playtime),
+        timesincedeath: format("time", timeSinceDeath),
       },
     });
   } catch (err) {

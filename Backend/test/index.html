@@ -117,6 +117,19 @@
         <pre id="stats-response">Waiting for API call...</pre>
       </div>
 
+      <!-- Section 4: Leaderboards -->
+      <div class="section">
+        <h2>4. Leaderboards</h2>
+        <p>Fetch various leaderboards from the server.</p>
+        <button onclick="handleGetLeaderboard('playtime')">Play Time</button>
+        <button onclick="handleGetLeaderboard('kills')">Kills</button>
+        <button onclick="handleGetLeaderboard('deaths')">Deaths</button>
+        <button onclick="handleGetLeaderboard('balance')">Balance</button>
+        <button onclick="handleGetLeaderboard('distance')">Distance</button>
+        <h3 style="margin-top: 15px">API Response:</h3>
+        <pre id="leaderboard-response">Waiting for API call...</pre>
+      </div>
+
       <h2>🐞 Debugger Log ("Bug Spray") 🐞</h2>
       <pre id="debug-log">Debug messages will appear here...</pre>
     </div>
@@ -209,6 +222,14 @@
         apiCall("/stats", { method: "GET" }, "stats-response");
       }
 
+      function handleGetLeaderboard(type) {
+        log(`--- Fetching ${type} leaderboard ---`);
+        apiCall(
+          `/leaderboard/${type}`,
+          { method: "GET" },
+          "leaderboard-response",
+        );
+      }
       // Initial log message
       log("API Tester Initialized. Ready to squash some bugs!");
     </script>
