@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
@@ -6,9 +6,9 @@
   <meta name="author" content="Ziad Mohamed | Imrane Erraji">
   <title>BeagleCraft | Rules</title>
   <!-- Links -->
-   <link rel="stylesheet" href="/css/style.css">
-   <link rel="stylesheet" href="/css/all.min.css">
-   <link rel="icon" href="/assets/images/logo.png">
+   <link rel="stylesheet" href="../css/style.css">
+   <link rel="stylesheet" href="../css/all.min.css">
+   <link rel="icon" href="../assets/images/logo.png">
   <!-- Links -->
 </head>
 <body>
@@ -16,34 +16,35 @@
   <div class="container">
 
     <!-- Header -->
-    <header >
-      <div class="logo-wrapper">
-        <img src="/assets/images/logo.png" alt="beagle-dog" >
-        <div class="title">Beagle<span>Craft</span></div>
+    <header>
+      <div class="header-logo-wrapper">
+        <img src="../assets/images/logo.png" alt="minecraft-wolf" class="header-logo-img">
+        <div class="header-logo-title">Beagle<div class="brown">Craft</div></div>
       </div>
 
-      <ul class="nav-list header-list">
-        <li ><a href="/pages/home.html"><i class="fa-solid fa-house"></i> home</a></li>
-        <li ><a href="/pages/news.html"><i class="fa-solid fa-bell"></i> news</a></li>
-        <li class="active"><a href="/pages/rules.html"><i class="fa-solid fa-newspaper"></i> rules</a></li>
-        <li ><a href="/pages/members.html"><i class="fa-solid fa-user"></i> members</a></li>
-        <li ><a href="/pages/vote.html"><i class="fa-solid fa-star"></i> vote</a></li>
+      <ul class="nav-list horizontal">
+        <li ><a href="home.html"><i class="fa-solid fa-house"></i> home</a></li>
+        <li ><a href="news.html"><i class="fa-solid fa-bell"></i> news</a></li>
+        <li class="active"><a href="rules.html"><i class="fa-solid fa-newspaper"></i> rules</a></li>
+        <li ><a href="members.html"><i class="fa-solid fa-user"></i> members</a></li>
+        <li ><a href="vote.html"><i class="fa-solid fa-star"></i> vote</a></li>
       </ul>
       
       <button class="play-now btn">play now</button>
       
-      <aside class="sidebar">
-        <button class="sidebar-close-btn btn"><i class="fa-solid fa-x"></i></button>
-        <ul class="nav-list side-list">
-          <li class="active" data-link="home.html"><i class="fa-solid fa-house"></i> home</li>
+      <div class="vertical-nav-list-wrapper">
+        <button class="vertical-nav-close-btn btn"><i class="fa-solid fa-x"></i></button>
+
+        <ul class="nav-list vertical">
+          <li data-link="home.html"><i class="fa-solid fa-house"></i> home</li>
           <li data-link="news.html"><i class="fa-solid fa-bell"></i> news</li>
           <li data-link="rules.html"><i class="fa-solid fa-newspaper"></i> rules</li>
           <li data-link="members.html"><i class="fa-solid fa-user"></i> members</li>
           <li data-link="vote.html"><i class="fa-solid fa-star"></i> vote</li>
         </ul>
-      </aside>
-      <button class="sidebar-open-btn btn"><i class="fa-solid fa-bars"></i></button>
 
+      </div>
+      <button class="vertical-nav-open-btn btn"><i class="fa-solid fa-bars"></i></button>
     </header>
 
     <!-- Main content -->
@@ -55,38 +56,42 @@
   <!-- Footer  -->
   <footer >
     <div class="container">
-      <div id="play-now" class="footer-banner">
-        <img class="logo"  src="/assets/images/logo.png" alt="beagle-dog">
-        <div class="ip-adress">
-          play.beaglecraft.online
-          <span class="copy-ip">
+      <div class="footer-banner">
+        <img class="footer-banner-logo-img"  src="../assets/images/logo.png" alt="minecraft-wolf">
+
+        <div class="ip-adress-wrapper">
+          <div id="ip-adress">play.beaglecraft.online</div>
+          <div class="copy-ip-adress">
             <i class="fa-solid fa-copy"></i>
-            <div class="copied">
-              <i class="fa-solid fa-check"></i> copied
-            </div>
-          </span>
+            <div class="ip-adress-copied">copied</div>
+          </div>
         </div>
+
         <div class="discord-link">
-          <img class="social" src="/assets/images/discord.png" alt="discord-logo">
+          <img class="discord-img" src="../assets/images/discord.png" alt="discord-logo">
         </div>
       </div>
 
       <div class="footer-content">
-        <div class="about">
-          <h3>about us</h3>
-          <p>Lorem, ipsum dolor sit amet consectetur adipisicing elit. Minima, sed omnis maiores optio tempore ipsum mollitia eum! Reiciendis accusantium, impedit voluptas repudiandae eaque magni tenetur, praesentium saepe, sed libero exercitationem.</p>
+        <div class="footer-about-wrapper">
+          <div>about us</div>
+          <p id="footer-about">Lorem, ipsum dolor sit amet consectetur adipisicing elit. Minima, sed omnis maiores optio tempore ipsum mollitia eum! Reiciendis accusantium, impedit voluptas repudiandae eaque magni tenetur, praesentium saepe, sed libero exercitationem.</p>
         </div>
 
       </div>
 
       <div class="copyright">
-        <span>Created by</span>
-        Ziad Mohamed | Imrane Erraji
+        <div>Created by</div>
+          <div class="author-wrapper">
+            <div id="ziad">Ziad Mohamed</div>|
+            <div id="imrane">Imrane Erraji</div>
+          </div>
       </div>
 
     </div>
   </footer>
 
-  <script src="/scripts/main.js"></script>
+  <script src="../scripts/main.js"></script>
+  <script src="../scripts/rules.js"></script>
 </body>
 </html>

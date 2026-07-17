@@ -1,10 +1,10 @@
 const jwt = require("jsonwebtoken");
+const cookieParser = require("cookie-parser");
+
+const JWT_SECRET = process.env.JWT_SECRET || "123456";
 
 module.exports = (req, res, next) => {
   const token = req.cookies.token;
-
-  console.log("Cookie header:", req.headers.cookie);
-  console.log("Parsed cookies:", req.cookies);
 
   if (!token) {
     return res.status(401).json({
@@ -14,7 +14,7 @@ module.exports = (req, res, next) => {
   }
 
   try {
-    const payload = jwt.verify(token, process.env.JWT_SECRET);
+    const payload = jwt.verify(token, JWT_SECRET);
 
     req.user = {
       uuid: payload.uuid,

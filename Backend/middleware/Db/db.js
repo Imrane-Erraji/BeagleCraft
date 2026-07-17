@@ -14,7 +14,7 @@ function getUsername(uuid) {
 }
 
 function getAll() {
-  return db.all();
+  return db.JSON();
 }
 
 module.exports = { registerPlayer, getUsername, getAll, checkPlayer };
