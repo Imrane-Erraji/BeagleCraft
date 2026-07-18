@@ -10,7 +10,7 @@ const ratelimiter = require("express-rate-limit");
 const authRoutes = require("./routes/auth");
 const statsRoutes = require("./routes/stats");
 const leaderboardRoutes = require("./routes/leaderboard");
-const newsRoutes = require("./routes/news");
+const newsRoutes = require("./routes/news"); // NEWS
 
 const limiter = ratelimiter({
   windowMs: 15 * 60 * 1000, // 15 mins
