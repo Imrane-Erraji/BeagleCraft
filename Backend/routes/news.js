@@ -23,7 +23,7 @@ const upload = multer({
   limits: { fileSize: 5 * 1024 * 1024 },
   fileFilter: (req, file, cb) => {
     if (file.mimetype.startsWith("image/")) cb(null, true);
-    else cb(new Error("Images only! 🚫"));
+    else cb(new Error("This's not an image!"));
   },
 });
 
@@ -31,7 +31,9 @@ router.post("/", upload.single("photo"), (req, res) => {
   try {
     const { title, content } = req.body;
     if (!title || !content || !req.file) {
-      return res.status(400).json({ error: "Missing fields or photo!" });
+      return res
+        .status(400)
+        .json({ seccess: false, error: "Missing fields or photo!" });
     }
 
     const id = Date.now().toString();
@@ -43,13 +45,14 @@ router.post("/", upload.single("photo"), (req, res) => {
       date: new Date().toISOString(),
     };
 
-    // Set the key-value pair directly
     db.set(id, newsItem);
 
-    res.status(201).json({ message: "News posted! 🔥", news: newsItem });
+    res
+      .status(201)
+      .json({ success: true, Message: "New post created successfully !" });
   } catch (err) {
     console.error(err);
-    res.status(500).json({ error: "Server oopsie 💀" });
+    res.status(500).json({ success: false, Message: "something went wrong !" });
   }
 });
 
@@ -65,7 +68,7 @@ router.get("/", (req, res) => {
 
     res.json(latestNews);
   } catch (err) {
-    res.status(500).json({ error: "Could not fetch news 😢" });
+    res.status(500).json({ success: false, Message: "something went wrong !" });
   }
 });
 
@@ -74,11 +77,11 @@ router.get("/:id", (req, res) => {
     const { id } = req.params;
     const newsItem = db.get(id);
     if (!newsItem) {
-      return res.status(404).json({ error: "News not found 😢" });
+      return res.status(404).json({ success: false, Message: "not found !" });
     }
     res.json(newsItem);
   } catch (err) {
-    res.status(500).json({ error: "Could not fetch news 😢" });
+    res.status(500).json({ success: false, Message: "something went wrong !" });
   }
 });
 

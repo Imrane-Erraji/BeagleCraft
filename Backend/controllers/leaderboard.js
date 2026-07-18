@@ -1,4 +1,4 @@
-const getRankedPlayers = require("../middleware/Player/leaderboard/leaderboard");
+const getRankedPlayers = require("../helpers/Player/leaderboard/leaderboard");
 
 exports.PlayTime = async (req, res) => {
   try {

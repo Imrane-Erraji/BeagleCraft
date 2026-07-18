@@ -20,7 +20,7 @@ module.exports = async (uuid, placeholder) => {
   } catch (error) {
     const errorMsg = error.response?.data || error.message;
     console.error(
-      `[PAPI Axios Error] Failed to parse ${placeholder} for ${uuid}:`,
+      `[Error] Failed to parse ${placeholder} for ${uuid}:`,
       errorMsg,
     );
     return "0";

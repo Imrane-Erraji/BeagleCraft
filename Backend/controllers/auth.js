@@ -1,8 +1,8 @@
 const jwt = require("jsonwebtoken");
-const GetUuid = require("../middleware/Player/GetUuid");
-const CheckOnline = require("../middleware/Player/CheckOnline");
-const SendMessage = require("../middleware/Player/SendMsg");
-const { registerPlayer, checkPlayer } = require("../middleware/Db/db");
+const GetUuid = require("../helpers/Player/GetUuid");
+const CheckOnline = require("../helpers/Player/CheckOnline");
+const SendMessage = require("../helpers/Player/SendMsg");
+const { registerPlayer, checkPlayer } = require("../helpers/Db/db");
 
 const JWT_SECRET = process.env.JWT_SECRET || "123456";
 const SERVERTAP_URL = process.env.SERVERTAP_URL || "http://localhost:4567/v1";
@@ -19,7 +19,7 @@ exports.login = async (req, res) => {
     if (!username)
       return res.status(400).json({
         success: false,
-        message: "Username is required.",
+        message: "Username is required , please enter your ingame username .",
       });
 
     const uuid = await GetUuid(username);
@@ -29,14 +29,15 @@ exports.login = async (req, res) => {
     if (!uuid) {
       return res.status(400).json({
         success: false,
-        message: "Username not found.",
+        message:
+          "Username not found , this username have ever played BeagleBraft ?",
       });
     }
 
     if (!Online) {
       return res.status(400).json({
         success: false,
-        message: "User is not online.",
+        message: "Username is offline , join the server and try again .",
       });
     }
 
@@ -46,7 +47,10 @@ exports.login = async (req, res) => {
       expires: Date.now() + 1000 * 60 * 5,
     });
 
-    SendMessage(uuid, `Your login code is ${code}`);
+    SendMessage(
+      uuid,
+      `§8[§6§lVERIFY§8] §7 Your verfication Code: §b§l§n${code}§r §8(§a✓ Type it in the website to verify §8)`,
+    );
 
     return res.status(200).json({
       success: true,

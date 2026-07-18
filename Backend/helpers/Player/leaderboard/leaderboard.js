@@ -48,7 +48,7 @@ async function getRankedPlayers(
       score: format(type, player.score),
     }));
   } catch (err) {
-    console.error("Oof, something crashed while ranking:", err.message);
+    console.error("[Error] ", err.message);
     return [];
   }
 }

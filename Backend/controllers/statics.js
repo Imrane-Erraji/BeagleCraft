@@ -1,7 +1,7 @@
-const parse = require("../middleware/Player/stats/ParsePAPI");
+const parse = require("../helpers/Player/stats/ParsePAPI");
 const axios = require("axios");
 const abbreviate = require("number-abbreviate");
-const format = require("../middleware/formater");
+const format = require("../helpers/formater");
 
 const API_KEY = process.env.SERVERTAP_KEY || "123456";
 const SERVERTAP_URL = process.env.SERVERTAP_URL || "http://localhost:4567/v1";

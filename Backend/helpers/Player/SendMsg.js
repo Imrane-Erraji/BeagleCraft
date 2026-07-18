@@ -18,7 +18,7 @@ async function sendMsg(uuid, message) {
     });
     return true;
   } catch (error) {
-    console.error("ServerTAP Tell Error:", error.message);
+    console.error("[Error] ", error.message);
     return false;
   }
 }
