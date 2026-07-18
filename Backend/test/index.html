@@ -33,7 +33,9 @@
         border: 1px solid #ddd;
         border-radius: 5px;
       }
-      input[type="text"] {
+      input[type="text"],
+      input[type="file"],
+      textarea {
         padding: 8px;
         margin-right: 10px;
         border: 1px solid #ccc;
@@ -128,6 +130,58 @@
         <button onclick="handleGetLeaderboard('distance')">Distance</button>
         <h3 style="margin-top: 15px">API Response:</h3>
         <pre id="leaderboard-response">Waiting for API call...</pre>
+      </div>
+
+      <!-- Section 5: News -->
+      <div class="section">
+        <h2>5. News</h2>
+        <p>Fetch the latest news articles.</p>
+        <button onclick="handleGetNews()">Fetch Latest News</button>
+        <h3 style="margin-top: 15px">API Response:</h3>
+        <pre id="news-response">Waiting for API call...</pre>
+      </div>
+
+      <!-- Section 6: Upload News -->
+      <div class="section">
+        <h2>6. Upload News Article</h2>
+        <p>Create a new news article. Requires title, content, and an image.</p>
+        <form id="upload-form" onsubmit="handleUploadNews(event)">
+          <input
+            type="text"
+            id="news-title"
+            placeholder="News Title"
+            required
+            style="width: 95%; margin-bottom: 10px"
+          />
+          <textarea
+            id="news-content"
+            placeholder="News Content"
+            required
+            style="
+              width: 95%;
+              height: 80px;
+              margin-bottom: 10px;
+              font-family: inherit;
+            "
+          ></textarea>
+          <input type="file" id="news-image" accept="image/*" required />
+          <button type="submit">Upload News</button>
+        </form>
+        <h3 style="margin-top: 15px">API Response:</h3>
+        <pre id="upload-response">Waiting for API call...</pre>
+      </div>
+
+      <!-- Section 7: Get News by ID -->
+      <div class="section">
+        <h2>7. Get News by ID</h2>
+        <p>
+          Fetch a single news article by its ID. You can get IDs from the 'Fetch
+          Latest News' response.
+        </p>
+        <input type="text" id="news-id" placeholder="Enter News ID" />
+        <button onclick="handleGetNewsById()">Fetch by ID</button>
+        <h3 style="margin-top: 15px">API Response:</h3>
+        <pre id="news-by-id-response">Waiting for API call...</pre>
       </div>
 
       <h2>🐞 Debugger Log ("Bug Spray") 🐞</h2>
@@ -229,6 +283,42 @@
           { method: "GET" },
           "leaderboard-response",
         );
+      }
+
+      function handleGetNews() {
+        log(`--- Fetching news ---`);
+        apiCall("/news", { method: "GET" }, "news-response");
+      }
+
+      function handleUploadNews(event) {
+        event.preventDefault(); // Prevent form from submitting the default way
+        const title = document.getElementById("news-title").value;
+        const content = document.getElementById("news-content").value;
+        const file = document.getElementById("news-image").files[0];
+
+        if (!title || !content || !file) {
+          alert("Please fill out all fields: title, content, and image.");
+          return;
+        }
+
+        const formData = new FormData();
+        formData.append("title", title);
+        formData.append("content", content);
+        formData.append("photo", file);
+
+        log(`--- Uploading news article: ${title} ---`);
+
+        apiCall("/news", { method: "POST", body: formData }, "upload-response");
+      }
+
+      function handleGetNewsById() {
+        const id = document.getElementById("news-id").value;
+        if (!id) {
+          alert("Please enter a news ID.");
+          return;
+        }
+        log(`--- Fetching news by ID: ${id} ---`);
+        apiCall(`/news/${id}`, { method: "GET" }, "news-by-id-response");
       }
       // Initial log message
       log("API Tester Initialized. Ready to squash some bugs!");

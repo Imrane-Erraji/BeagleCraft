@@ -10,6 +10,7 @@ const ratelimiter = require("express-rate-limit");
 const authRoutes = require("./routes/auth");
 const statsRoutes = require("./routes/stats");
 const leaderboardRoutes = require("./routes/leaderboard");
+const newsRoutes = require("./routes/news");
 
 const limiter = ratelimiter({
   windowMs: 15 * 60 * 1000, // 15 mins
@@ -29,10 +30,14 @@ app.use(cookieParser());
 app.use(express.json());
 app.use(limiter);
 
+// Serve static files from the 'uploads' directory
+app.use("/uploads", express.static(path.join(__dirname, "uploads")));
+
 // Routes
 app.use("/api/auth", authRoutes);
 app.use("/api/stats", statsRoutes);
 app.use("/api/leaderboard", leaderboardRoutes);
+app.use("/api/news", newsRoutes);
 
 app.use((err, req, res, next) => {
   console.error(err.stack);
