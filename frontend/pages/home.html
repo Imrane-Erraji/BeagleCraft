@@ -13,7 +13,7 @@
 </head>
 <body>
   <div class="blurDiv"></div>
-  <div class="container">
+  <div class="container main-container">
 
     <!-- Header -->
     <header>
@@ -49,7 +49,32 @@
 
     <!-- Main content -->
     <main>
-   
+      <div class="login-desc-wrapper">
+        <p id="login-desc">You have to login to show your stats</p>
+        <button class="btn" id="login-btn">login now</button>
+      </div>
+
+      <div class="login-card-form">
+        <label for="login-card">Enter your minecraft username</label>
+        <input type="text" id="username-input" required placeholder="username...">
+        <button class="btn" id="next-btn" type="submit">next</button>
+      </div>
+
+      <div class="verify-card-form">
+        <label for="login-card">
+          <div>Enter verification code</div>
+          <p>We sent a 6-digit code to you</p>
+        </label>
+          <div class="code-row" id="codeRow">
+            <input class="code-box" type="text" inputmode="numeric" maxlength="1" autocomplete="one-time-code" />
+            <input class="code-box" type="text" inputmode="numeric" maxlength="1" autocomplete="off" />
+            <input class="code-box" type="text" inputmode="numeric" maxlength="1" autocomplete="off" />
+            <input class="code-box" type="text" inputmode="numeric" maxlength="1" autocomplete="off" />
+            <input class="code-box" type="text" inputmode="numeric" maxlength="1" autocomplete="off" />
+            <input class="code-box" type="text" inputmode="numeric" maxlength="1" autocomplete="off" />
+          </div>
+        <button class="btn" id="verify-btn" type="submit">verify</button>
+      </div>
     </main>
   </div>
 
