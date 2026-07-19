@@ -1,102 +1,349 @@
-  const loginBtn = document.getElementById("login-btn")
-  const nextBtn = document.getElementById("next-btn")
-  const verifyBrn = document.getElementById("verify-btn")
+const API_BASE_URL = `${window.location.protocol}//${window.location.hostname}:${window.location.port === "5500" ? "3000" : window.location.port}`;
 
-  const loginDescCrad = document.querySelector(".login-desc-wrapper")
-  const userNameCard = document.querySelector(".login-card-form")
-  const verifyLoginCard = document.querySelector(".verify-card-form")
+const loginBtn = document.getElementById("login-btn");
+const nextBtn = document.getElementById("next-btn");
+const verifyBtn = document.getElementById("verify-btn");
+const backToUsernameLink = document.getElementById("back-to-username");
+const resendCodeLink = document.getElementById("resend-code");
+const logoutBtn = document.getElementById("logout-btn");
 
-  userNameCard.style.display = "none"
-  verifyLoginCard.style.display = "none"
-  
-  loginBtn.addEventListener("click", ()=>{
-    userNameCard.style.display = "flex"
-    loginDescCrad.style.display = "none"
-  })
-  nextBtn.addEventListener("click", ()=>{
-    userNameCard.style.display = "none"
-    verifyLoginCard.style.display = "flex"
-  })
-  
-  
-  const row = document.getElementById('codeRow');
-  const inputs = Array.from(row.querySelectorAll('.code-box'));
+const loginDescCard = document.querySelector(".login-desc-wrapper");
+const userNameCard = document.querySelector(".login-card-form");
+const verifyLoginCard = document.querySelector(".verify-card-form");
+const statsWrapper = document.querySelector(".stats-wrapper");
 
- 
-  function getCode() {
-    return inputs.map(i => i.value).join('');
+const usernameInput = document.getElementById("username-input");
+const loginError = userNameCard.querySelector("#login-error");
+const verifyError = verifyLoginCard.querySelector("#verify-error");
+
+const row = document.getElementById("codeRow");
+const inputs = Array.from(row.querySelectorAll(".code-box"));
+
+userNameCard.style.display = "none";
+verifyLoginCard.style.display = "none";
+
+let pendingUsername = "";
+
+// ---------- helpers ----------
+
+function getCode() {
+  return inputs.map((i) => i.value).join("");
+}
+
+function isCodeComplete() {
+  const code = getCode();
+  return code.length === inputs.length && !code.includes("");
+}
+
+function updateFilledState(input) {
+  input.classList.toggle("filled", input.value !== "");
+}
+
+function setInputsError(hasError) {
+  inputs.forEach((i) => i.classList.toggle("error", hasError));
+  if (hasError) {
+    row.classList.remove("shake");
+    void row.offsetWidth;
+    row.classList.add("shake");
   }
- 
-  function checkComplete() {
-    const code = getCode();
-    if (code.length === inputs.length && !code.includes('')) {
-      onComplete(code);
+}
+
+function clearCodeInputs() {
+  inputs.forEach((i) => {
+    i.value = "";
+    updateFilledState(i);
+    i.classList.remove("error");
+  });
+}
+
+function showOnly(card) {
+  [loginDescCard, userNameCard, verifyLoginCard, statsWrapper].forEach((el) => {
+    el.style.display = "none";
+  });
+  if (card) card.style.display = card === statsWrapper ? "flex" : "flex";
+}
+
+function setStatValue(id, value) {
+  document.getElementById(id).textContent =
+    value === undefined || value === null || value === "" ? "—" : value;
+}
+
+// ---------- login flow ----------
+
+loginBtn.addEventListener("click", () => {
+  userNameCard.style.display = "flex";
+  loginDescCard.style.display = "none";
+});
+
+async function submitUsername() {
+  const username = usernameInput.value.trim();
+  loginError.textContent = "";
+
+  if (!username) {
+    loginError.textContent = "Please enter a username.";
+    return;
+  }
+
+  nextBtn.disabled = true;
+  nextBtn.style.opacity = 0.5;
+  nextBtn.textContent = "sending...";
+
+  try {
+    const res = await fetch(`${API_BASE_URL}/api/auth/login`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      credentials: "include",
+      body: JSON.stringify({ username }),
+    });
+    const data = await res.json();
+
+    if (!res.ok || !data.success) {
+      loginError.textContent = data.message || "Something went wrong.";
+      return;
     }
-  }
- 
-  function updateFilledState(input) {
-    input.classList.toggle('filled', input.value !== '');
-  }
- 
-  inputs.forEach((input, index) => {
-    input.addEventListener('input', (e) => {
-      const digit = e.target.value.replace(/\D/g, '').slice(-1);
-      input.value = digit;
-      updateFilledState(input);
- 
-      if (digit && index < inputs.length - 1) {
-        inputs[index + 1].focus();
-      }
-      checkComplete();
-    });
- 
-    input.addEventListener('keydown', (e) => {
-      if (e.key === 'Backspace') {
-        if (input.value) {
-          input.value = '';
-          updateFilledState(input);
-        } else if (index > 0) {
-          inputs[index - 1].value = '';
-          updateFilledState(inputs[index - 1]);
-          inputs[index - 1].focus();
-        }
-        e.preventDefault();
-      } else if (e.key === 'ArrowLeft' && index > 0) {
-        e.preventDefault();
-        inputs[index - 1].focus();
-      } else if (e.key === 'ArrowRight' && index < inputs.length - 1) {
-        e.preventDefault();
-        inputs[index + 1].focus();
-      }
-    });
- 
-    input.addEventListener('focus', () => input.select());
- 
-    input.addEventListener('paste', (e) => {
-      e.preventDefault();
-      const pasted = (e.clipboardData || window.clipboardData)
-        .getData('text')
-        .replace(/\D/g, '')
-        .slice(0, inputs.length);
- 
-      if (!pasted) return;
- 
-      inputs.forEach((inp, i) => {
-        inp.value = pasted[i] || '';
-        updateFilledState(inp);
-      });
- 
-      const nextIndex = pasted.length < inputs.length ? pasted.length : inputs.length - 1;
-      inputs[nextIndex].focus();
-      checkComplete();
-    });
-  });
- 
-  clearBtn.addEventListener('click', () => {
-    inputs.forEach(inp => {
-      inp.value = '';
-      inp.classList.remove('filled', 'error');
-    });
+
+    pendingUsername = username;
+    clearCodeInputs();
+    userNameCard.style.display = "none";
+    verifyLoginCard.style.display = "flex";
+    verifyError.textContent = "";
     inputs[0].focus();
+  } catch (err) {
+    loginError.textContent = "Network error — is the server running?";
+  } finally {
+    nextBtn.disabled = false;
+    nextBtn.style.opacity = 1;
+    nextBtn.textContent = "next";
+  }
+}
+
+nextBtn.addEventListener("click", submitUsername);
+
+usernameInput.addEventListener("keydown", (e) => {
+  if (e.key === "Enter") {
+    e.preventDefault();
+    submitUsername();
+  }
+});
+
+// ---------- verify flow ----------
+
+async function onComplete(code) {
+  if (verifyError) verifyError.textContent = "";
+  setInputsError(false);
+
+  verifyBtn.disabled = true;
+  const originalLabel = verifyBtn.textContent;
+  verifyBtn.textContent = "verifying...";
+  inputs.forEach((i) => (i.disabled = true));
+
+  try {
+    const res = await fetch(`${API_BASE_URL}/api/auth/verify`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      credentials: "include",
+      body: JSON.stringify({ code }),
+    });
+    const data = await res.json();
+
+    if (!res.ok || !data.success) {
+      setInputsError(true);
+      if (verifyError) verifyError.textContent = data.message || "Invalid code, try again.";
+      return;
+    }
+
+    verifyLoginCard.style.display = "none";
+    await loadAndShowStats(data.user?.username || pendingUsername);
+  } catch (err) {
+    setInputsError(true);
+    if (verifyError) verifyError.textContent = "Network error — is the server running?";
+  } finally {
+    verifyBtn.disabled = false;
+    verifyBtn.textContent = originalLabel;
+    inputs.forEach((i) => (i.disabled = false));
+  }
+}
+
+function checkComplete() {
+  if (isCodeComplete()) {
+    onComplete(getCode());
+  }
+}
+
+verifyBtn.addEventListener("click", () => {
+  if (!isCodeComplete()) {
+    setInputsError(true);
+    if (verifyError) verifyError.textContent = "Please enter all 6 digits.";
+    return;
+  }
+  onComplete(getCode());
+});
+
+backToUsernameLink.addEventListener("click", () => {
+  verifyLoginCard.style.display = "none";
+  userNameCard.style.display = "flex";
+  verifyError.textContent = "";
+  clearCodeInputs();
+  usernameInput.focus();
+});
+
+resendCodeLink.addEventListener("click", async () => {
+  if (!pendingUsername || resendCodeLink.classList.contains("disabled")) return;
+
+  resendCodeLink.classList.add("disabled");
+  const originalText = resendCodeLink.textContent;
+  resendCodeLink.textContent = "sending...";
+
+  try {
+    const res = await fetch(`${API_BASE_URL}/api/auth/login`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      credentials: "include",
+      body: JSON.stringify({ username: pendingUsername }),
+    });
+    const data = await res.json();
+    if (!res.ok || !data.success) {
+      verifyError.textContent = data.message || "Could not resend code.";
+    } else {
+      verifyError.textContent = "";
+      clearCodeInputs();
+      inputs[0].focus();
+    }
+  } catch (err) {
+    verifyError.textContent = "Network error — is the server running?";
+  } finally {
+    resendCodeLink.textContent = originalText;
+    setTimeout(() => resendCodeLink.classList.remove("disabled"), 15000);
+  }
+});
+
+// ---------- stats ----------
+
+async function loadAndShowStats(username) {
+  try {
+    const res = await fetch(`${API_BASE_URL}/api/stats`, {
+      method: "GET",
+      credentials: "include",
+    });
+    const data = await res.json();
+
+    if (!res.ok || !data.success) {
+      loginDescCard.style.display = "flex";
+      if (loginError) loginError.textContent = data.message || "Could not load stats.";
+      return;
+    }
+
+    const s = data.data;
+    document.getElementById("stats-username").textContent =
+      username || s.username || "";
+    setStatValue("stat-kills", s.kills);
+    setStatValue("stat-deaths", s.deaths);
+    setStatValue("stat-kdratio", s.kdratio);
+    setStatValue("stat-killedmobs", s.killedmobs);
+    setStatValue("stat-killedbosses", s.killedbosses);
+    setStatValue("stat-balance", s.balance);
+    setStatValue("stat-distance", s.distance);
+    setStatValue("stat-playtime", s.playtime);
+    setStatValue("stat-timesincedeath", s.timesincedeath);
+
+    statsWrapper.style.display = "flex";
+  } catch (err) {
+    loginDescCard.style.display = "flex";
+    if (loginError) loginError.textContent = "Network error loading stats.";
+  }
+}
+
+if (logoutBtn) {
+  logoutBtn.addEventListener("click", async () => {
+    logoutBtn.disabled = true;
+    try {
+      await fetch(`${API_BASE_URL}/api/auth/logout`, {
+        method: "POST",
+        credentials: "include",
+      });
+    } catch (err) {
+    } finally {
+      statsWrapper.style.display = "none";
+      loginDescCard.style.display = "flex";
+      usernameInput.value = "";
+      pendingUsername = "";
+      logoutBtn.disabled = false;
+    }
   });
- 
+}
+
+(async function checkExistingSession() {
+  try {
+    const res = await fetch(`${API_BASE_URL}/api/stats`, {
+      method: "GET",
+      credentials: "include",
+    });
+    const data = await res.json();
+    if (res.ok && data.success) {
+      loginDescCard.style.display = "none";
+      await loadAndShowStats(data.data?.username);
+    }
+  } catch (err) {
+
+  }
+})();
+
+// ---------- code input behavior ----------
+
+inputs.forEach((input, index) => {
+  input.addEventListener("input", (e) => {
+    const digit = e.target.value.replace(/\D/g, "").slice(-1);
+    input.value = digit;
+    updateFilledState(input);
+    input.classList.remove("error");
+
+    if (digit && index < inputs.length - 1) {
+      inputs[index + 1].focus();
+    }
+    checkComplete();
+  });
+
+  input.addEventListener("keydown", (e) => {
+    if (e.key === "Backspace") {
+      if (input.value) {
+        input.value = "";
+        updateFilledState(input);
+      } else if (index > 0) {
+        inputs[index - 1].value = "";
+        updateFilledState(inputs[index - 1]);
+        inputs[index - 1].focus();
+      }
+      e.preventDefault();
+    } else if (e.key === "ArrowLeft" && index > 0) {
+      e.preventDefault();
+      inputs[index - 1].focus();
+    } else if (e.key === "ArrowRight" && index < inputs.length - 1) {
+      e.preventDefault();
+      inputs[index + 1].focus();
+    } else if (e.key === "Enter") {
+      e.preventDefault();
+      verifyBtn.click();
+    }
+  });
+
+  input.addEventListener("focus", () => input.select());
+
+  input.addEventListener("paste", (e) => {
+    e.preventDefault();
+    const pasted = (e.clipboardData || window.clipboardData)
+      .getData("text")
+      .replace(/\D/g, "")
+      .slice(0, inputs.length);
+
+    if (!pasted) return;
+
+    inputs.forEach((inp, i) => {
+      inp.value = pasted[i] || "";
+      updateFilledState(inp);
+    });
+
+    const nextIndex = pasted.length < inputs.length ? pasted.length : inputs.length - 1;
+    inputs[nextIndex].focus();
+    checkComplete();
+  });
+});

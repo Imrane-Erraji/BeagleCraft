@@ -29,9 +29,9 @@
         <li ><a href="members.html"><i class="fa-solid fa-user"></i> members</a></li>
         <li ><a href="vote.html"><i class="fa-solid fa-star"></i> vote</a></li>
       </ul>
-      
+
       <button class="play-now btn">play now</button>
-      
+
       <div class="vertical-nav-list-wrapper">
         <button class="vertical-nav-close-btn btn"><i class="fa-solid fa-x"></i></button>
 
@@ -55,25 +55,47 @@
       </div>
 
       <div class="login-card-form">
-        <label for="login-card">Enter your minecraft username</label>
-        <input type="text" id="username-input" required placeholder="username...">
+        <label for="username-input">Enter your minecraft username</label>
+        <input type="text" id="username-input" required placeholder="username..." autocomplete="username">
+        <p id="login-error" role="alert"></p>
         <button class="btn" id="next-btn" type="submit">next</button>
       </div>
 
       <div class="verify-card-form">
-        <label for="login-card">
+        <label id="verify-label">
           <div>Enter verification code</div>
           <p>We sent a 6-digit code to you</p>
         </label>
-          <div class="code-row" id="codeRow">
-            <input class="code-box" type="text" inputmode="numeric" maxlength="1" autocomplete="one-time-code" />
-            <input class="code-box" type="text" inputmode="numeric" maxlength="1" autocomplete="off" />
-            <input class="code-box" type="text" inputmode="numeric" maxlength="1" autocomplete="off" />
-            <input class="code-box" type="text" inputmode="numeric" maxlength="1" autocomplete="off" />
-            <input class="code-box" type="text" inputmode="numeric" maxlength="1" autocomplete="off" />
-            <input class="code-box" type="text" inputmode="numeric" maxlength="1" autocomplete="off" />
-          </div>
+        <div class="code-row" id="codeRow" role="group" aria-labelledby="verify-label">
+          <input class="code-box" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="1" autocomplete="one-time-code" aria-label="Digit 1 of 6" />
+          <input class="code-box" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="1" autocomplete="off" aria-label="Digit 2 of 6" />
+          <input class="code-box" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="1" autocomplete="off" aria-label="Digit 3 of 6" />
+          <input class="code-box" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="1" autocomplete="off" aria-label="Digit 4 of 6" />
+          <input class="code-box" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="1" autocomplete="off" aria-label="Digit 5 of 6" />
+          <input class="code-box" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="1" autocomplete="off" aria-label="Digit 6 of 6" />
+        </div>
+        <p id="verify-error" role="alert"></p>
         <button class="btn" id="verify-btn" type="submit">verify</button>
+        <div class="form-links">
+          <span id="back-to-username">change username</span>
+          <span id="resend-code">resend code</span>
+        </div>
+      </div>
+
+      <div class="stats-wrapper" style="display:none;">
+        <h2 id="stats-username"></h2>
+        <div class="stats-grid">
+          <div class="stat-item"><span>Kills</span><strong id="stat-kills"></strong></div>
+          <div class="stat-item"><span>Deaths</span><strong id="stat-deaths"></strong></div>
+          <div class="stat-item"><span>K/D Ratio</span><strong id="stat-kdratio"></strong></div>
+          <div class="stat-item"><span>Mobs Killed</span><strong id="stat-killedmobs"></strong></div>
+          <div class="stat-item"><span>Bosses Killed</span><strong id="stat-killedbosses"></strong></div>
+          <div class="stat-item"><span>Balance</span><strong id="stat-balance"></strong></div>
+          <div class="stat-item"><span>Distance</span><strong id="stat-distance"></strong></div>
+          <div class="stat-item"><span>Playtime</span><strong id="stat-playtime"></strong></div>
+          <div class="stat-item"><span>Time Since Death</span><strong id="stat-timesincedeath"></strong></div>
+        </div>
+        <button class="btn logout-btn" id="logout-btn">log out</button>
       </div>
     </main>
   </div>
