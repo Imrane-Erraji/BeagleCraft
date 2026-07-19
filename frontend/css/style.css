@@ -19,31 +19,31 @@
 /* OpenSans */
 @font-face {
   font-family: 'OpenSans';
-  src: url('../assets/fonts/OpenSans-Light.ttf') format('truetype');
+  src: url('/assets/fonts/OpenSans-Light.ttf') format('truetype');
   font-weight: 300;
   font-style: normal;
 }
 @font-face {
   font-family: 'OpenSans';
-  src: url('../assets/fonts/OpenSans-Regular.ttf') format('truetype');
+  src: url('/assets/fonts/OpenSans-Regular.ttf') format('truetype');
   font-weight: 400;
   font-style: normal;
 }
 @font-face {
   font-family: 'OpenSans';
-  src: url('../assets/fonts/OpenSans-SemiBold.ttf') format('truetype');
+  src: url('/assets/fonts/OpenSans-SemiBold.ttf') format('truetype');
   font-weight: 600;
   font-style: normal;
 }
 @font-face {
   font-family: 'OpenSans';
-  src: url('../assets/fonts/OpenSans-Bold.ttf') format('truetype');
+  src: url('/assets/fonts/OpenSans-Bold.ttf') format('truetype');
   font-weight: 700;
   font-style: normal;
 }
 @font-face {
   font-family: 'OpenSans';
-  src: url('../assets/fonts/OpenSans-ExtraBold.ttf') format('truetype');
+  src: url('/assets/fonts/OpenSans-ExtraBold.ttf') format('truetype');
   font-weight: 800;
   font-style: normal;
 }
@@ -51,31 +51,31 @@
 /* Poppins */
 @font-face {
   font-family: 'Poppins';
-  src: url('../assets/fonts/Poppins-Light.ttf') format('truetype');
+  src: url('/assets/fonts/Poppins-Light.ttf') format('truetype');
   font-weight: 300;
   font-style: normal;
 }
 @font-face {
   font-family: 'Poppins';
-  src: url('../assets/fonts/Poppins-Regular.ttf') format('truetype');
+  src: url('/assets/fonts/Poppins-Regular.ttf') format('truetype');
   font-weight: 400;
   font-style: normal;
 }
 @font-face {
   font-family: 'Poppins';
-  src: url('../assets/fonts/Poppins-SemiBold.ttf') format('truetype');
+  src: url('/assets/fonts/Poppins-SemiBold.ttf') format('truetype');
   font-weight: 600;
   font-style: normal;
 }
 @font-face {
   font-family: 'Poppins';
-  src: url('../assets/fonts/Poppins-Bold.ttf') format('truetype');
+  src: url('/assets/fonts/Poppins-Bold.ttf') format('truetype');
   font-weight: 700;
   font-style: normal;
 }
 @font-face {
   font-family: 'Poppins';
-  src: url('../assets/fonts/Poppins-ExtraBold.ttf') format('truetype');
+  src: url('/assets/fonts/Poppins-ExtraBold.ttf') format('truetype');
   font-weight: 800;
   font-style: normal;
 }
@@ -91,7 +91,7 @@ body{
   width: 100%;
   min-height: 100vh;
   background-color: var(--background-color);
-  background-image: url(../assets/images/bg4.png);
+  background-image: url(/assets/images/bg4.png);
   background-repeat: repeat;
   background-position: top left;
   background-size: 300px;
