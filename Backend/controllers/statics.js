@@ -78,7 +78,7 @@ module.exports = async (req, res) => {
       data: {
         kills: numericKills,
         deaths: numericDeaths,
-        kdratio: kdr.toFixed(2), // Format KDR to 2 decimal places
+        kdratio: kdr.toFixed(2),
         killedmobs: Number(mobKills) || 0,
         killedbosses: bossKills,
         balance: `${format("balance", balance)}`,

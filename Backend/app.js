@@ -34,6 +34,12 @@ app.use(cookieParser());
 app.use(express.json());
 app.use(limiter);
 app.use("/uploads", express.static(path.join(__dirname, "uploads")));
+app.use(
+  express.static(path.join(__dirname, "frontend"), {
+    extensions: ["html", "htm"],
+    index: "home.html", // default page
+  }),
+);
 
 // Routes
 app.use("/api/auth", authRoutes);
