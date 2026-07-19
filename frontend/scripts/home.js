@@ -31,8 +31,9 @@ function getCode() {
 }
 
 function isCodeComplete() {
-  const code = getCode();
-  return code.length === inputs.length && !code.includes("");
+  return inputs.every((input) => input.value.trim().length === 1);
+  //const code = getCode();
+  //return code.length === inputs.length && !code.includes("");
 }
 
 function updateFilledState(input) {
@@ -148,7 +149,8 @@ async function onComplete(code) {
 
     if (!res.ok || !data.success) {
       setInputsError(true);
-      if (verifyError) verifyError.textContent = data.message || "Invalid code, try again.";
+      if (verifyError)
+        verifyError.textContent = data.message || "Invalid code, try again.";
       return;
     }
 
@@ -156,7 +158,8 @@ async function onComplete(code) {
     await loadAndShowStats(data.user?.username || pendingUsername);
   } catch (err) {
     setInputsError(true);
-    if (verifyError) verifyError.textContent = "Network error — is the server running?";
+    if (verifyError)
+      verifyError.textContent = "Network error — is the server running?";
   } finally {
     verifyBtn.disabled = false;
     verifyBtn.textContent = originalLabel;
@@ -229,7 +232,8 @@ async function loadAndShowStats(username) {
 
     if (!res.ok || !data.success) {
       loginDescCard.style.display = "flex";
-      if (loginError) loginError.textContent = data.message || "Could not load stats.";
+      if (loginError)
+        loginError.textContent = data.message || "Could not load stats.";
       return;
     }
 
@@ -283,9 +287,7 @@ if (logoutBtn) {
       loginDescCard.style.display = "none";
       await loadAndShowStats(data.data?.username);
     }
-  } catch (err) {
-
-  }
+  } catch (err) {}
 })();
 
 // ---------- code input behavior ----------
@@ -342,7 +344,8 @@ inputs.forEach((input, index) => {
       updateFilledState(inp);
     });
 
-    const nextIndex = pasted.length < inputs.length ? pasted.length : inputs.length - 1;
+    const nextIndex =
+      pasted.length < inputs.length ? pasted.length : inputs.length - 1;
     inputs[nextIndex].focus();
     checkComplete();
   });

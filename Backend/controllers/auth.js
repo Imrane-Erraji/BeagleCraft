@@ -99,7 +99,8 @@ exports.verify = async (req, res) => {
         uuid,
         username: pending.username,
       },
-      process.env.JWT_SECRET,
+      //process.env.JWT_SECRET,
+      "123456",
       {
         expiresIn: "30d",
       },
