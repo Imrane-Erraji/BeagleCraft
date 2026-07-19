@@ -16,8 +16,8 @@ const newsRoutes = require("./routes/news");
 
 // Imports middleware
 const limiter = ratelimiter({
-  windowMs: 15 * 60 * 1000,
-  max: 100,
+  windowMs: 5 * 60 * 1000,
+  max: 1000,
   message: "Bro chill, too many requests! 🐌",
 });
 
@@ -34,12 +34,29 @@ app.use(cookieParser());
 app.use(express.json());
 app.use(limiter);
 app.use("/uploads", express.static(path.join(__dirname, "uploads")));
+app.use("/css", express.static(path.join(__dirname, "..", "frontend", "css")));
 app.use(
-  express.static(path.join(__dirname, "frontend"), {
+  "/scripts",
+  express.static(path.join(__dirname, "..", "frontend", "scripts")),
+);
+app.use(
+  "/assets",
+  express.static(path.join(__dirname, "..", "frontend", "assets")),
+);
+app.use(
+  "/webfonts",
+  express.static(path.join(__dirname, "..", "frontend", "webfonts")),
+);
+app.use(
+  express.static(path.join(__dirname, "..", "frontend", "pages"), {
     extensions: ["html", "htm"],
-    index: "home.html", // default page
+    index: "news.html",
   }),
 );
+
+app.get("/", (req, res) => {
+  res.sendFile(path.join(__dirname, "..", "frontend", "pages", "news.html"));
+});
 
 // Routes
 app.use("/api/auth", authRoutes);
