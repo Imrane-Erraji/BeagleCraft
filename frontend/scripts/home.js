@@ -14,17 +14,16 @@ const usernameInput = document.getElementById("username-input");
 const loginError = userNameCard.querySelector("#login-error");
 const verifyError = verifyLoginCard.querySelector("#verify-error");
 
-const row = document.getElementById("codeRow");
-const inputs = Array.from(row.querySelectorAll(".code-box"));
-
 const homeBtn = document.querySelector(".home-btn")
 if (homeBtn) {
   homeBtn.textContent = "login now"
 }
 
+const row = document.getElementById("codeRow");
+const inputs = Array.from(row.querySelectorAll(".code-box"));
+
 userNameCard.style.display = "flex";
 verifyLoginCard.style.display = "none";
-statsWrapper.style.display = "none";
 
 let pendingUsername = "";
 
@@ -66,15 +65,12 @@ function showOnly(card) {
   if (card) card.style.display = card === statsWrapper ? "flex" : "flex";
 }
 
-// statsWrapper.style.display = "flex"
-
 function setStatValue(id, value) {
   document.getElementById(id).textContent =
     value === undefined || value === null || value === "" ? "—" : value;
 }
 
 // ---------- login flow ----------
-
 
 async function submitUsername() {
   const username = usernameInput.value.trim();
@@ -231,15 +227,13 @@ async function loadAndShowStats(username) {
     const data = await res.json();
 
     if (!res.ok || !data.success) {
-      showOnly(userNameCard);
+      userNameCard.style.display = "flex";
       if (loginError)
         loginError.textContent = data.message || "Could not load stats.";
       return;
     }
 
-    const s = data.data || {};
-    if (homeBtn) homeBtn.textContent = username || s.username || "User";
-
+    const s = data.data;
     document.getElementById("stats-username").textContent =
       username || s.username || "";
     setStatValue("stat-kills", s.kills);
@@ -251,10 +245,12 @@ async function loadAndShowStats(username) {
     setStatValue("stat-distance", s.distance);
     setStatValue("stat-playtime", s.playtime);
     setStatValue("stat-timesincedeath", s.timesincedeath);
+    homeBtn.textContent = username
 
     statsWrapper.style.display = "flex";
   } catch (err) {
-    showOnly(userNameCard);
+    homeBtn.textContent= "login now"
+    userNameCard.style.display = "flex";
     if (loginError) loginError.textContent = "Network error loading stats.";
   }
 }
@@ -269,12 +265,12 @@ if (logoutBtn) {
       });
     } catch (err) {
     } finally {
+      homeBtn.textContent = "login now"
       statsWrapper.style.display = "none";
-      showOnly(userNameCard);
+      userNameCard.style.display = "flex";
       usernameInput.value = "";
       pendingUsername = "";
       logoutBtn.disabled = false;
-      homeBtn.textContent = "login now";
     }
   });
 }
@@ -287,7 +283,7 @@ if (logoutBtn) {
     });
     const data = await res.json();
     if (res.ok && data.success) {
-      showOnly(statsWrapper);
+      userNameCard.style.display = "none";
       await loadAndShowStats(data.data?.username);
     }
   } catch (err) {}
