@@ -245,19 +245,11 @@ async function loadAndShowStats(username) {
     setStatValue("stat-distance", s.distance);
     setStatValue("stat-playtime", s.playtime);
     setStatValue("stat-timesincedeath", s.timesincedeath);
-    if (typeof updateHomeBtnLabel === "function") {
-      updateHomeBtnLabel(username || s.username || "");
-    } else {
-      homeBtn.textContent = username || s.username || "";
-    }
+    homeBtn.textContent = username || s.username || ""
 
     statsWrapper.style.display = "flex";
   } catch (err) {
-    if (typeof updateHomeBtnLabel === "function") {
-      updateHomeBtnLabel("");
-    } else {
-      homeBtn.textContent = "login now";
-    }
+    homeBtn.textContent= "login now"
     userNameCard.style.display = "flex";
     if (loginError) loginError.textContent = "Network error loading stats.";
   }
@@ -273,11 +265,7 @@ if (logoutBtn) {
       });
     } catch (err) {
     } finally {
-      if (typeof updateHomeBtnLabel === "function") {
-        updateHomeBtnLabel("");
-      } else {
-        homeBtn.textContent = "login now";
-      }
+      homeBtn.textContent = "login now"
       statsWrapper.style.display = "none";
       userNameCard.style.display = "flex";
       usernameInput.value = "";
