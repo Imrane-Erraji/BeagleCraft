@@ -6,6 +6,11 @@ const verticalNavListWrapper = document.querySelector(".vertical-nav-list-wrappe
 const verticalListOpenBtn = document.querySelector(".vertical-nav-open-btn");
 const verticalListCloseBtn = document.querySelector(".vertical-nav-close-btn");
 
+function isLoggedIn() {
+  const label = homeBtn?.textContent.trim();
+  return !!label && label !== "login now";
+}
+
 function focusActiveLoginStep() {
   const usernameCard = document.querySelector(".login-card-form");
   const verifyCard = document.querySelector(".verify-card-form");
@@ -31,9 +36,8 @@ document.querySelectorAll('.nav-list.vertical li, .home-btn').forEach(item => {
       e.preventDefault();
       window.scrollTo({ top: 0, behavior: 'smooth' });
       
-      if (this.classList.contains('home-btn')) {
-        const usernameInput = document.getElementById('username-input');
-        if (usernameInput) usernameInput.focus();
+      if (this.classList.contains('home-btn') && !isLoggedIn()) {
+        setTimeout(focusActiveLoginStep, 300);
       }
       return;
     }
