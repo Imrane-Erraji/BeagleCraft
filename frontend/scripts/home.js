@@ -17,6 +17,10 @@ const inputs = Array.from(row.querySelectorAll(".code-box"));
 userNameCard.style.display = "flex";
 verifyLoginCard.style.display = "none";
 
+// remove these shits after testing
+statsWrapper.style.display = "flex";
+userNameCard.style.display = "none";
+
 let pendingUsername = "";
 
 // ---------- helpers ----------
@@ -226,7 +230,7 @@ async function loadAndShowStats(username) {
     }
 
     const s = data.data;
-    document.getElementById("stats-username").textContent =
+    document.getElementById("player-username").textContent =
       username || s.username || "";
     setStatValue("stat-kills", s.kills);
     setStatValue("stat-deaths", s.deaths);
@@ -342,3 +346,4 @@ inputs.forEach((input, index) => {
     checkComplete();
   });
 });
+

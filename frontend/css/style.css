@@ -648,53 +648,54 @@ ol li {
   pointer-events: none;
   text-decoration: none;
 }
+#home-container{
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+  gap: 20px;
+  font-family: 'OpenSans';
+  align-items: stretch;
+}
 .stats-wrapper{
   background: var(--white);
-  padding: 40px 32px;
-  border-radius: 16px;
+  padding: 35px 25px ;
+  border-radius: var(--border-radius);
   box-shadow: var(--box-shadow);
-  width: 100%;
-  max-width: 640px;
-  text-align: center;
   display: flex;
   flex-direction: column;
-  align-items: center;
-  gap: 24px;
 }
-.stats-wrapper #stats-username{
-  font-family: var(--main-font);
+.stats-wrapper .stats-title{
+  font-size: 1.2rem;
+  font-family: "OpenSans";
   color: var(--dark-brown);
-  text-transform: capitalize;
-  font-size: 1.6rem;
+  font-weight: 700;
+  width: 100%;
+  margin-bottom: 10px;
 }
 .stats-grid{
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
   width: 100%;
 }
 .stat-item{
   background: var(--light-brown-not-active);
   border-radius: var(--sec-border-radius);
-  padding: 16px 10px;
+  padding: 10px ;
   display: flex;
-  flex-direction: column;
   align-items: center;
-  gap: 6px;
+  justify-content: space-between;
 }
 .stat-item span{
-  font-size: 0.75rem;
+  font-size: 1rem;
   color: var(--dark-brown);
   text-transform: uppercase;
-  letter-spacing: 0.03em;
-  font-weight: 600;
+  font-weight: 500;
   font-family: "Poppins";
 }
 .stat-item strong{
-  font-size: 1.3rem;
+  font-size: 1rem;
   color: var(--black);
   font-family: "OpenSans";
-  word-break: break-word;
 }
 .stats-wrapper .logout-btn{
   width: auto;
@@ -703,9 +704,71 @@ ol li {
   color: var(--dark-brown);
   border: 2px solid var(--dark-brown);
 }
-.stats-wrapper .logout-btn:hover{
-  background-color: var(--light-brown);
-  opacity: 1;
+.player-info-wrapper{
+  background-color: var(--dark-brown);
+  border-radius: var(--border-radius);
+  padding: 25px;
+}
+.player-info-wrapper #player-username{
+  font-family: "OpenSans";
+  color: var(--dark-brown);
+  text-transform: capitalize;
+  font-size: 1.2rem;
+  background-color: var(--white);
+  padding: 10px;
+  font-weight: 700;
+  border-radius: var(--sec-border-radius);
+}
+.player-info-wrapper .name{
+  font-family: "OpenSans";
+  color: var(--white);
+  text-transform: capitalize;
+  font-size: 1.1rem;
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+.player-info-wrapper #player-username{
+  font-family: "OpenSans";
+  color: var(--dark-brown);
+  text-transform: capitalize;
+  font-size: 1.2rem;
+  background-color: var(--white);
+  padding: 10px;
+  font-weight: 700;
+  border-radius: var(--sec-border-radius);
+  margin-bottom: 20px;
+
+}
+.player-info-wrapper .name{
+  font-family: "OpenSans";
+  color: var(--white);
+  text-transform: capitalize;
+  font-size: 1.1rem;
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+.player-info-wrapper #player-rank{
+  font-family: "OpenSans";
+  color: var(--dark-brown);
+  text-transform: capitalize;
+  font-size: 1.2rem;
+  background-color: var(--white);
+  padding: 10px;
+  font-weight: 700;
+  border-radius: var(--sec-border-radius);
+  margin-bottom: 20px;
+}
+.player-info-wrapper .rank{
+  font-family: "OpenSans";
+  color: var(--white);
+  text-transform: capitalize;
+  font-size: 1.1rem;
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+.player-info-wrapper .logout-btn{
+  border: 2px solid var(--white);
+  width: 100%;
 }
 
 /* Media queris */
