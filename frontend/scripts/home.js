@@ -245,7 +245,7 @@ async function loadAndShowStats(username) {
     setStatValue("stat-distance", s.distance);
     setStatValue("stat-playtime", s.playtime);
     setStatValue("stat-timesincedeath", s.timesincedeath);
-    homeBtn.textContent = username
+    homeBtn.textContent = username || s.username || ""
 
     statsWrapper.style.display = "flex";
   } catch (err) {
