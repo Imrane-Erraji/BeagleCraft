@@ -13,6 +13,36 @@ document.querySelectorAll('.nav-list.vertical li').forEach(item => {
   });
 });
 
+const API_BASE_URL = `${window.location.protocol}//${window.location.hostname}:${window.location.port === "5500" ? "3000" : window.location.port}`;
+const homeBtn = document.querySelector(".home-btn");
+
+function updateHomeBtnLabel(username) {
+  if (!homeBtn) return;
+  homeBtn.textContent = username || "login now";
+}
+
+async function restoreHomeBtnLabel() {
+  if (!homeBtn) return;
+
+  try {
+    const res = await fetch(`${API_BASE_URL}/api/stats`, {
+      method: "GET",
+      credentials: "include",
+    });
+    const data = await res.json();
+
+    if (res.ok && data.success && data.data?.username) {
+      updateHomeBtnLabel(data.data.username);
+    } else {
+      updateHomeBtnLabel("");
+    }
+  } catch (err) {
+    updateHomeBtnLabel("");
+  }
+}
+
+restoreHomeBtnLabel();
+
 document.querySelectorAll(".home-btn").forEach((button) => {
   button.addEventListener("click", () => {
     const targetPage = button.getAttribute("data-link");
@@ -72,3 +102,4 @@ ziad.addEventListener("click", ()=>{
 imrane.addEventListener("click", ()=>{
   window.open(imranGithub, "_blank")
 })
+
