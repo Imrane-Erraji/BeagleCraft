@@ -1,23 +1,18 @@
-const verticalNavListWrapper = document.querySelector(".vertical-nav-list-wrapper")
-const verticalListOpenBtn = document.querySelector(".vertical-nav-open-btn")
-const verticalListCloseBtn = document.querySelector(".vertical-nav-close-btn")
-const blurDiv = document.querySelector(".blurDiv")
-
-document.querySelectorAll('.nav-list.vertical li').forEach(item => {
-  item.addEventListener('click', function() {
-    const targetPage = this.getAttribute('data-link');
-    
-    if (targetPage) {
-      window.location.href = targetPage;
-    }
-  });
-});
-
-
 const API_BASE_URL = `${window.location.protocol}//${window.location.hostname}:${window.location.port === "5500" ? "3000" : window.location.port}`;
-
 const homeBtn = document.querySelector(".home-btn");
 const logoutBtn = document.getElementById("logout-btn");
+const blurDiv = document.querySelector(".blurDiv");
+
+const verticalNavListWrapper = document.querySelector(".vertical-nav-list-wrapper");
+const verticalListOpenBtn = document.querySelector(".vertical-nav-open-btn");
+const verticalListCloseBtn = document.querySelector(".vertical-nav-close-btn");
+
+document.querySelectorAll('.nav-list.vertical li, .home-btn').forEach(item => {
+  item.addEventListener('click', function() {
+    const targetPage = this.getAttribute('data-link');
+    if (targetPage) window.location.href = targetPage;
+  });
+});
 
 async function refreshHomeBtnText() {
   if (!homeBtn) return;
@@ -36,24 +31,13 @@ async function refreshHomeBtnText() {
   }
 }
 
-if (homeBtn) {
-  refreshHomeBtnText();
-}
+refreshHomeBtnText();
 
 if (logoutBtn) {
   logoutBtn.addEventListener("click", () => {
     if (homeBtn) homeBtn.textContent = "login now";
   });
 }
-
-document.querySelectorAll(".home-btn").forEach((button) => {
-  button.addEventListener("click", () => {
-    const targetPage = button.getAttribute("data-link");
-    if (targetPage) {
-      window.location.href = targetPage;
-    }
-  });
-});
 
 verticalListOpenBtn.addEventListener("click", ()=>{
   verticalNavListWrapper.classList.toggle("active")

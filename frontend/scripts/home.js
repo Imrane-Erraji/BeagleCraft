@@ -1,10 +1,7 @@
-const API_BASE_URL = `${window.location.protocol}//${window.location.hostname}:${window.location.port === "5500" ? "3000" : window.location.port}`;
-
 const nextBtn = document.getElementById("next-btn");
 const verifyBtn = document.getElementById("verify-btn");
 const backToUsernameLink = document.getElementById("back-to-username");
 const resendCodeLink = document.getElementById("resend-code");
-const logoutBtn = document.getElementById("logout-btn");
 
 const userNameCard = document.querySelector(".login-card-form");
 const verifyLoginCard = document.querySelector(".verify-card-form");
@@ -13,11 +10,6 @@ const statsWrapper = document.querySelector(".stats-wrapper");
 const usernameInput = document.getElementById("username-input");
 const loginError = userNameCard.querySelector("#login-error");
 const verifyError = verifyLoginCard.querySelector("#verify-error");
-
-const homeBtn = document.querySelector(".home-btn")
-if (homeBtn) {
-  homeBtn.textContent = "login now"
-}
 
 const row = document.getElementById("codeRow");
 const inputs = Array.from(row.querySelectorAll(".code-box"));
@@ -245,7 +237,8 @@ async function loadAndShowStats(username) {
     setStatValue("stat-distance", s.distance);
     setStatValue("stat-playtime", s.playtime);
     setStatValue("stat-timesincedeath", s.timesincedeath);
-    homeBtn.textContent = username || s.username || ""
+    
+    if (homeBtn) homeBtn.textContent = username || s.username || "";
 
     statsWrapper.style.display = "flex";
   } catch (err) {
