@@ -237,9 +237,9 @@ async function loadAndShowStats(username) {
       return;
     }
 
-    homeBtn.textContent = username || s.username || "User"
+    const s = data.data || {};
+    if (homeBtn) homeBtn.textContent = username || s.username || "User";
 
-    const s = data.data;
     document.getElementById("stats-username").textContent =
       username || s.username || "";
     setStatValue("stat-kills", s.kills);
