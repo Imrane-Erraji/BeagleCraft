@@ -653,7 +653,7 @@ ol li {
   grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
   gap: 20px;
   font-family: 'OpenSans';
-  align-items: stretch;
+  align-items: center;
 }
 .stats-wrapper{
   background: var(--white);

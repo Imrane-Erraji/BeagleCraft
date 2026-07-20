@@ -1,6 +1,5 @@
 const API_BASE_URL = `${window.location.protocol}//${window.location.hostname}:${window.location.port === "5500" ? "3000" : window.location.port}`;
 const homeBtn = document.querySelector(".home-btn");
-const logoutBtn = document.getElementById("logout-btn");
 const blurDiv = document.querySelector(".blurDiv");
 
 const verticalNavListWrapper = document.querySelector(".vertical-nav-list-wrapper");
@@ -8,9 +7,25 @@ const verticalListOpenBtn = document.querySelector(".vertical-nav-open-btn");
 const verticalListCloseBtn = document.querySelector(".vertical-nav-close-btn");
 
 document.querySelectorAll('.nav-list.vertical li, .home-btn').forEach(item => {
-  item.addEventListener('click', function() {
+  item.addEventListener('click', function(e) {
     const targetPage = this.getAttribute('data-link');
-    if (targetPage) window.location.href = targetPage;
+    if(!targetPage) return
+    const currentPath = window.location.pathname;
+    const isAlreadyOnPage = currentPath.endsWith(targetPage) || (targetPage === 'home.html' && currentPath === '/');
+    
+    if (isAlreadyOnPage) {
+      e.preventDefault();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      
+      if (this.classList.contains('home-btn')) {
+        const usernameInput = document.getElementById('username-input');
+        if (usernameInput) usernameInput.focus();
+      }
+      return;
+    }
+
+    window.location.href = targetPage;
+
   });
 });
 
@@ -31,12 +46,8 @@ async function refreshHomeBtnText() {
   }
 }
 
-refreshHomeBtnText();
-
-if (logoutBtn) {
-  logoutBtn.addEventListener("click", () => {
-    if (homeBtn) homeBtn.textContent = "login now";
-  });
+if (!document.getElementById("home-container")) {
+  refreshHomeBtnText();
 }
 
 verticalListOpenBtn.addEventListener("click", ()=>{

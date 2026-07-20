@@ -6,6 +6,9 @@ const resendCodeLink = document.getElementById("resend-code");
 const userNameCard = document.querySelector(".login-card-form");
 const verifyLoginCard = document.querySelector(".verify-card-form");
 const statsWrapper = document.querySelector(".stats-wrapper");
+const playerInfoWrapper = document.querySelector(".player-info-wrapper")
+const homeContainer = document.querySelector("#home-container")
+const logoutBtn = document.getElementById("logout-btn");
 
 const usernameInput = document.getElementById("username-input");
 const loginError = userNameCard.querySelector("#login-error");
@@ -14,14 +17,16 @@ const verifyError = verifyLoginCard.querySelector("#verify-error");
 const row = document.getElementById("codeRow");
 const inputs = Array.from(row.querySelectorAll(".code-box"));
 
-userNameCard.style.display = "flex";
-verifyLoginCard.style.display = "none";
+const USERNAME_REGEX = /^[A-Za-z0-9_]{3,16}$/;
 
-// remove these shits after testing
-statsWrapper.style.display = "flex";
 userNameCard.style.display = "none";
+verifyLoginCard.style.display = "none";
+playerInfoWrapper.style.display = "none";
+statsWrapper.style.display = "none";
+homeContainer.style.display = "flex";
 
 let pendingUsername = "";
+let isVerifying = false;
 
 // ---------- helpers ----------
 
@@ -54,12 +59,6 @@ function clearCodeInputs() {
   });
 }
 
-function showOnly(card) {
-  [userNameCard, verifyLoginCard, statsWrapper].forEach((el) => {
-    el.style.display = "none";
-  });
-  if (card) card.style.display = card === statsWrapper ? "flex" : "flex";
-}
 
 function setStatValue(id, value) {
   document.getElementById(id).textContent =
@@ -122,6 +121,9 @@ usernameInput.addEventListener("keydown", (e) => {
 // ---------- verify flow ----------
 
 async function onComplete(code) {
+  if (isVerifying) return; 
+  isVerifying = true;
+
   if (verifyError) verifyError.textContent = "";
   setInputsError(false);
 
@@ -213,6 +215,21 @@ resendCodeLink.addEventListener("click", async () => {
 });
 
 // ---------- stats ----------
+function renderStats(s, username) {
+  document.getElementById("player-username").textContent = username || s.username || "";
+  setStatValue("stat-kills", s.kills);
+  setStatValue("stat-deaths", s.deaths);
+  setStatValue("stat-kdratio", s.kdratio);
+  setStatValue("stat-balance", s.balance);
+  setStatValue("stat-distance", s.distance);
+  setStatValue("stat-playtime", s.playtime);
+  
+  if (homeBtn) homeBtn.textContent = username || s.username || "";
+
+  homeContainer.style.display = "grid"; 
+  playerInfoWrapper.style.display = "flex";
+  statsWrapper.style.display = "flex";
+}
 
 async function loadAndShowStats(username) {
   try {
@@ -229,25 +246,13 @@ async function loadAndShowStats(username) {
       return;
     }
 
-    const s = data.data;
-    document.getElementById("player-username").textContent =
-      username || s.username || "";
-    setStatValue("stat-kills", s.kills);
-    setStatValue("stat-deaths", s.deaths);
-    setStatValue("stat-kdratio", s.kdratio);
-    setStatValue("stat-killedmobs", s.killedmobs);
-    setStatValue("stat-killedbosses", s.killedbosses);
-    setStatValue("stat-balance", s.balance);
-    setStatValue("stat-distance", s.distance);
-    setStatValue("stat-playtime", s.playtime);
-    setStatValue("stat-timesincedeath", s.timesincedeath);
-    
-    if (homeBtn) homeBtn.textContent = username || s.username || "";
-
-    statsWrapper.style.display = "flex";
+    renderStats(data.data, username)
+  
   } catch (err) {
-    homeBtn.textContent= "login now"
+    if (homeBtn) homeBtn.textContent = "login now";
     userNameCard.style.display = "flex";
+    homeContainer.style.display = "flex";
+    playerInfoWrapper.style.display = "none";
     if (loginError) loginError.textContent = "Network error loading stats.";
   }
 }
@@ -264,6 +269,8 @@ if (logoutBtn) {
     } finally {
       homeBtn.textContent = "login now"
       statsWrapper.style.display = "none";
+      homeContainer.style.display = "flex";
+      playerInfoWrapper.style.display = "none";
       userNameCard.style.display = "flex";
       usernameInput.value = "";
       pendingUsername = "";
@@ -279,11 +286,13 @@ if (logoutBtn) {
       credentials: "include",
     });
     const data = await res.json();
+
     if (res.ok && data.success) {
-      userNameCard.style.display = "none";
-      await loadAndShowStats(data.data?.username);
+      renderStats(data.data, data.data?.username)
+      return
     }
   } catch (err) {}
+  userNameCard.style.display = "flex";
 })();
 
 // ---------- code input behavior ----------
