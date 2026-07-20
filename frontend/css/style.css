@@ -270,13 +270,34 @@ header .vertical-nav-list-wrapper .vertical li{
   color: var(--black);
   font-family: "OpenSans";
 }
+header .vertical-nav-list-wrapper .vertical li.active{
+  background-color: var(--light-brown);
+}
+header .vertical-nav-list-wrapper .vertical li[data-link="home.html"]{
+  color: var(--white);
+  background-color: var(--dark-brown);
+}
+header .vertical-nav-list-wrapper .vertical li[data-link="home.html"] i{
+  color: var(--white);
+}
 
 header .vertical-nav-list-wrapper .vertical li i{
   color: var(--dark-brown);
 }
+header .vertical-nav-list-wrapper .vertical li[data-link="home.html"]:hover{
+  background-color: var(--dark-brown);
+  opacity: 0.8;
+}
+header .vertical-nav-list-wrapper .vertical li[data-link="home.html"]:hover{
+  background-color: var(--dark-brown);
+  opacity: 0.8;
+}
 
 header .vertical-nav-list-wrapper .vertical li:hover{
   background-color: var(--light-brown);
+}
+header .vertical-nav-list-wrapper .vertical li.active:hover{
+  opacity: 0.6;
 }
 
 footer{
@@ -617,7 +638,7 @@ main{
   header .nav-list.horizontal{
     display: none;
   }
-  header .play-now{
+  header .home-btn{
     display: none;
   }
   header .vertical-nav-open-btn{

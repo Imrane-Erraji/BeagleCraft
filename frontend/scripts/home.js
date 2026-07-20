@@ -1,13 +1,11 @@
 const API_BASE_URL = `${window.location.protocol}//${window.location.hostname}:${window.location.port === "5500" ? "3000" : window.location.port}`;
 
-const loginBtn = document.getElementById("login-btn");
 const nextBtn = document.getElementById("next-btn");
 const verifyBtn = document.getElementById("verify-btn");
 const backToUsernameLink = document.getElementById("back-to-username");
 const resendCodeLink = document.getElementById("resend-code");
 const logoutBtn = document.getElementById("logout-btn");
 
-const loginDescCard = document.querySelector(".login-desc-wrapper");
 const userNameCard = document.querySelector(".login-card-form");
 const verifyLoginCard = document.querySelector(".verify-card-form");
 const statsWrapper = document.querySelector(".stats-wrapper");
@@ -19,8 +17,14 @@ const verifyError = verifyLoginCard.querySelector("#verify-error");
 const row = document.getElementById("codeRow");
 const inputs = Array.from(row.querySelectorAll(".code-box"));
 
-userNameCard.style.display = "none";
+const homeBtn = document.querySelector(".home-btn")
+if (homeBtn) {
+  homeBtn.textContent = "login now"
+}
+
+userNameCard.style.display = "flex";
 verifyLoginCard.style.display = "none";
+statsWrapper.style.display = "none";
 
 let pendingUsername = "";
 
@@ -32,8 +36,6 @@ function getCode() {
 
 function isCodeComplete() {
   return inputs.every((input) => input.value.trim().length === 1);
-  //const code = getCode();
-  //return code.length === inputs.length && !code.includes("");
 }
 
 function updateFilledState(input) {
@@ -58,11 +60,13 @@ function clearCodeInputs() {
 }
 
 function showOnly(card) {
-  [loginDescCard, userNameCard, verifyLoginCard, statsWrapper].forEach((el) => {
+  [userNameCard, verifyLoginCard, statsWrapper].forEach((el) => {
     el.style.display = "none";
   });
   if (card) card.style.display = card === statsWrapper ? "flex" : "flex";
 }
+
+// statsWrapper.style.display = "flex"
 
 function setStatValue(id, value) {
   document.getElementById(id).textContent =
@@ -71,10 +75,6 @@ function setStatValue(id, value) {
 
 // ---------- login flow ----------
 
-loginBtn.addEventListener("click", () => {
-  userNameCard.style.display = "flex";
-  loginDescCard.style.display = "none";
-});
 
 async function submitUsername() {
   const username = usernameInput.value.trim();
@@ -231,11 +231,13 @@ async function loadAndShowStats(username) {
     const data = await res.json();
 
     if (!res.ok || !data.success) {
-      loginDescCard.style.display = "flex";
+      showOnly(userNameCard);
       if (loginError)
         loginError.textContent = data.message || "Could not load stats.";
       return;
     }
+
+    homeBtn.textContent = username || s.username || "User"
 
     const s = data.data;
     document.getElementById("stats-username").textContent =
@@ -252,7 +254,7 @@ async function loadAndShowStats(username) {
 
     statsWrapper.style.display = "flex";
   } catch (err) {
-    loginDescCard.style.display = "flex";
+    showOnly(userNameCard);
     if (loginError) loginError.textContent = "Network error loading stats.";
   }
 }
@@ -268,10 +270,11 @@ if (logoutBtn) {
     } catch (err) {
     } finally {
       statsWrapper.style.display = "none";
-      loginDescCard.style.display = "flex";
+      showOnly(userNameCard);
       usernameInput.value = "";
       pendingUsername = "";
       logoutBtn.disabled = false;
+      homeBtn.textContent = "login now";
     }
   });
 }
@@ -284,7 +287,7 @@ if (logoutBtn) {
     });
     const data = await res.json();
     if (res.ok && data.success) {
-      loginDescCard.style.display = "none";
+      showOnly(statsWrapper);
       await loadAndShowStats(data.data?.username);
     }
   } catch (err) {}

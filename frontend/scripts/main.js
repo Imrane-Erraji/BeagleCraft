@@ -13,6 +13,15 @@ document.querySelectorAll('.nav-list.vertical li').forEach(item => {
   });
 });
 
+document.querySelectorAll(".home-btn").forEach((button) => {
+  button.addEventListener("click", () => {
+    const targetPage = button.getAttribute("data-link");
+    if (targetPage) {
+      window.location.href = targetPage;
+    }
+  });
+});
+
 verticalListOpenBtn.addEventListener("click", ()=>{
   verticalNavListWrapper.classList.toggle("active")
   blurDiv.classList.toggle("active")
