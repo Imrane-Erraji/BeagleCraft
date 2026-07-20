@@ -6,6 +6,20 @@ const verticalNavListWrapper = document.querySelector(".vertical-nav-list-wrappe
 const verticalListOpenBtn = document.querySelector(".vertical-nav-open-btn");
 const verticalListCloseBtn = document.querySelector(".vertical-nav-close-btn");
 
+function focusActiveLoginStep() {
+  const usernameCard = document.querySelector(".login-card-form");
+  const verifyCard = document.querySelector(".verify-card-form");
+  const usernameInput = document.getElementById("username-input");
+  const firstCodeBox = document.querySelector(".code-box");
+ 
+  if (usernameCard && usernameCard.style.display !== "none" && usernameInput) {
+    usernameInput.focus();
+  } else if (verifyCard && verifyCard.style.display !== "none" && firstCodeBox) {
+    firstCodeBox.focus();
+  }
+}
+ 
+
 document.querySelectorAll('.nav-list.vertical li, .home-btn').forEach(item => {
   item.addEventListener('click', function(e) {
     const targetPage = this.getAttribute('data-link');

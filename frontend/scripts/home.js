@@ -73,6 +73,14 @@ async function submitUsername() {
 
   if (!username) {
     loginError.textContent = "Please enter a username.";
+    usernameInput.focus();
+    return;
+  }
+
+  if (!USERNAME_REGEX.test(username)) {
+    loginError.textContent =
+      "Usernames must be 3-16 characters (letters, numbers, underscores only).";
+    usernameInput.focus();
     return;
   }
 
@@ -145,7 +153,8 @@ async function onComplete(code) {
       setInputsError(true);
       if (verifyError)
         verifyError.textContent = data.message || "Invalid code, try again.";
-      return;
+        clearCodeInputs();
+        return;
     }
 
     verifyLoginCard.style.display = "none";
@@ -154,10 +163,12 @@ async function onComplete(code) {
     setInputsError(true);
     if (verifyError)
       verifyError.textContent = "Network error — is the server running?";
+      clearCodeInputs();
   } finally {
     verifyBtn.disabled = false;
     verifyBtn.textContent = originalLabel;
     inputs.forEach((i) => (i.disabled = false));
+    isVerifying = false;
   }
 }
 
