@@ -29,6 +29,7 @@ const formatMinutes = (totalMinutes) => {
 module.exports = async (req, res) => {
   try {
     const { uuid } = req.user;
+    const { username } = req.user;
 
     const [
       playerResponse,
@@ -76,6 +77,7 @@ module.exports = async (req, res) => {
     return res.status(200).json({
       success: true,
       data: {
+        username,
         kills: numericKills,
         deaths: numericDeaths,
         kdratio: kdr.toFixed(2),
