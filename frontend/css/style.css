@@ -775,17 +775,6 @@ ol li {
   width: 100%;
 }
 
-#skin-viewer-canvas {
-  display: block;
-  margin: 0 auto 12px auto;
-  outline: none;
-  cursor: grab;
-}
-
-#skin-viewer-canvas:active {
-  cursor: grabbing;
-}
-
 .ranks-section-wrapper{
   grid-column: 1 / -1 ;
 }
