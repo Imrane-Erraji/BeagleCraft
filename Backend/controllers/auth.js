@@ -111,7 +111,7 @@ exports.verify = async (req, res) => {
     if (!checkPlayer(uuid)) {
       getSkin(pending.username).then((skin) => {
         if (skin) {
-          SaveFile(skin, "Backend/uploads/Skins", `${uuid}.png`);
+          SaveFile(skin, "./uploads/Skins", `${uuid}.png`);
         }
       });
       registerPlayer(uuid, {

@@ -30,7 +30,6 @@ module.exports = async (req, res) => {
   try {
     const { uuid } = req.user;
     const { username } = req.user;
-    const { skin } = req.user;
 
     const [
       playerResponse,
@@ -79,7 +78,7 @@ module.exports = async (req, res) => {
       success: true,
       data: {
         username,
-        skin,
+        skin: `/uploads/Skins/${uuid}.png`,
         kills: numericKills,
         deaths: numericDeaths,
         kdratio: kdr.toFixed(2),
