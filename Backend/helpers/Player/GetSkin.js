@@ -30,7 +30,7 @@ async function getSkin(username) {
           }
         }
       } else {
-        return `https://tlauncher.org/catalog/nickname/download/tlauncher_${encodeURIComponent(username)}.png`;
+        return `https://minotar.net/skin/MHF_Steve`;
       }
     }
   } catch (error) {
