@@ -9,6 +9,7 @@ const statsWrapper = document.querySelector(".stats-wrapper");
 const playerInfoWrapper = document.querySelector(".player-info-wrapper")
 const homeContainer = document.querySelector("#home-container")
 const logoutBtn = document.getElementById("logout-btn");
+const ranksSectionWrapper = document.querySelector(".ranks-section-wrapper");
 
 const usernameInput = document.getElementById("username-input");
 const loginError = userNameCard.querySelector("#login-error");
@@ -23,6 +24,7 @@ userNameCard.style.display = "none";
 verifyLoginCard.style.display = "none";
 playerInfoWrapper.style.display = "none";
 statsWrapper.style.display = "none";
+ranksSectionWrapper.style.display = "none";
 homeContainer.style.display = "flex";
 
 let pendingUsername = "";
@@ -240,6 +242,7 @@ function renderStats(s, username) {
   homeContainer.style.display = "grid"; 
   playerInfoWrapper.style.display = "flex";
   statsWrapper.style.display = "flex";
+  ranksSectionWrapper.style.display = "block";
 }
 
 async function loadAndShowStats(username) {
@@ -264,6 +267,7 @@ async function loadAndShowStats(username) {
     userNameCard.style.display = "flex";
     homeContainer.style.display = "flex";
     playerInfoWrapper.style.display = "none";
+    ranksSectionWrapper.style.display = "none";
     if (loginError) loginError.textContent = "Network error loading stats.";
   }
 }
@@ -282,6 +286,7 @@ if (logoutBtn) {
       statsWrapper.style.display = "none";
       homeContainer.style.display = "flex";
       playerInfoWrapper.style.display = "none";
+      ranksSectionWrapper.style.display = "none";
       userNameCard.style.display = "flex";
       usernameInput.value = "";
       pendingUsername = "";
@@ -367,3 +372,25 @@ inputs.forEach((input, index) => {
   });
 });
 
+// ---------- ranks ----------
+let ranksPrice = [
+  {rankName: "vip", rankPrice: "$5.00"},
+  {rankName: "vip-plus", rankPrice: "$9.00"},
+  {rankName: "mvp", rankPrice: "$12.99"},
+  {rankName: "mvp-plus", rankPrice: "$29.99"}
+]
+
+ranksPrice.forEach(rank => {
+  const priceElement = document.getElementById(`${rank.rankName}-rank-price`);
+  
+  if (priceElement) {
+    priceElement.textContent = rank.rankPrice;
+  }
+});
+
+document.querySelectorAll('.buy-rank-btn').forEach(item => {
+  item.addEventListener('click', function(e) {
+    const targetPage = this.getAttribute('data-link');
+    window.open(targetPage, "_blank")
+  });
+});

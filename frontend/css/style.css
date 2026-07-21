@@ -501,7 +501,7 @@ footer .copyright .author-wrapper div{
   color: #d9534f;
 }
 .allowed-things-title {
-  color: #2ecc71; 
+  color: green; 
 }
 ol {
   margin: 10px 0 0 0;
@@ -521,7 +521,7 @@ ol li {
   font-weight: 700;
 }
 .allowed-things-wrapper ol li::marker {
-  color: #2ecc71;
+  color: green;
   font-weight: 700;
 }
 
@@ -772,6 +772,54 @@ ol li {
 }
 .player-info-wrapper .logout-btn{
   border: 2px solid var(--white);
+  width: 100%;
+}
+
+.ranks-section-wrapper{
+  grid-column: 1 / -1 ;
+}
+.ranks-title{
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--dark-brown);
+  text-transform: capitalize;
+}
+.ranks-title span{
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding-left: 5px;
+}
+.ranks-card-wrapper{
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 20px;
+}
+.rank-card{
+  padding: 25px;
+  background-color: var(--white);
+  border-radius: var(--sec-border-radius);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+.rank-card img.rank-img{
+  width: 100%;
+}
+.rank-card img.rank-img{
+  width: 100%;
+}
+.rank-card .rank-price{
+  width: 100%;
+  text-align: center;
+  font-size: 1.2rem;
+  font-family: "OpenSans";
+  color: var(--black);
+  font-weight: 700;
+}
+.rank-card button.buy-rank-btn{
   width: 100%;
 }
 
