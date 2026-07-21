@@ -243,6 +243,8 @@ function renderStats(s, username) {
   playerInfoWrapper.style.display = "flex";
   statsWrapper.style.display = "flex";
   ranksSectionWrapper.style.display = "block";
+
+  loadPlayerSkin();
 }
 
 async function loadAndShowStats(username) {
