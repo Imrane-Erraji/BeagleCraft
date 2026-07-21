@@ -13,6 +13,7 @@ const authRoutes = require("./routes/auth");
 const statsRoutes = require("./routes/stats");
 const leaderboardRoutes = require("./routes/leaderboard");
 const newsRoutes = require("./routes/news");
+const skinRoutes = require("./routes/skin");
 
 // Imports middleware
 const limiter = ratelimiter({
@@ -37,7 +38,7 @@ app.use("/uploads", express.static(path.join(__dirname, "uploads")));
 app.use("/css", express.static(path.join(__dirname, "..", "frontend", "css")));
 app.use(
   "/scripts",
-  express.static(path.join(__dirname, "..", "frontend", "scripts")),
+  express.static(path.join(__dirname, "..", "frontend", "getSkinscripts")),
 );
 app.use(
   "/assets",
@@ -63,6 +64,7 @@ app.use("/api/auth", authRoutes);
 app.use("/api/stats", statsRoutes);
 app.use("/api/leaderboard", leaderboardRoutes);
 app.use("/api/news", newsRoutes);
+app.use("/api/skin", skinRoutes);
 
 // Error handler
 app.use((err, req, res, next) => {

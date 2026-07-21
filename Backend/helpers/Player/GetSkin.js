@@ -34,10 +34,10 @@ async function getMinecraftSkin(username) {
       }
     }
   } catch (error) {
-    console.error("Oops! Something went wrong fetching the skin 😭", error);
+    console.error("[GetSkin] Error:", error);
   }
 
-  return null; // Total wipeout, no skin found 💀
+  return null;
 }
 
 module.exports = getMinecraftSkin;
