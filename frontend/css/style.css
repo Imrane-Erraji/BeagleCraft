@@ -662,6 +662,7 @@ ol li {
   box-shadow: var(--box-shadow);
   display: flex;
   flex-direction: column;
+  align-self: stretch;
 }
 .stats-wrapper .stats-title{
   font-size: 1.2rem;
@@ -708,6 +709,9 @@ ol li {
   background-color: var(--dark-brown);
   border-radius: var(--border-radius);
   padding: 25px;
+  flex-direction: column;
+  align-self: stretch;
+
 }
 .player-info-wrapper #player-username{
   font-family: "OpenSans";
