@@ -18,6 +18,9 @@ const verifyError = verifyLoginCard.querySelector("#verify-error");
 const row = document.getElementById("codeRow");
 const inputs = Array.from(row.querySelectorAll(".code-box"));
 
+const skinCanvas = document.getElementById("skin-viewer-canvas");
+let skinViewerInstance = null;
+
 const USERNAME_REGEX = /^[A-Za-z0-9_]{3,16}$/;
 
 userNameCard.style.display = "none";
@@ -238,6 +241,25 @@ function renderStats(s, username) {
   setStatValue("stat-playtime", s.playtime);
   
   if (homeBtn) homeBtn.textContent = username || s.username || "";
+
+  if (skinCanvas) {
+    // s.skin maps to `/uploads/Skins/${uuid}.png` from your backend response
+    const skinUrl = s.skin ? `${API_BASE_URL}${s.skin}` : `https://mc-heads.net/skin/${actualUsername}`;
+
+    if (!skinViewerInstance) {
+      skinViewerInstance = new skinview3d.SkinViewer({
+        canvas: skinCanvas,
+        width: 150,
+        height: 250,
+        skin: skinUrl
+      });
+      skinViewerInstance.animation = new skinview3d.WalkingAnimation();
+      skinViewerInstance.autoRotate = true;
+      skinViewerInstance.autoRotateSpeed = 0.5;
+    } else {
+      skinViewerInstance.loadSkin(skinUrl);
+    }
+  }
 
   homeContainer.style.display = "grid"; 
   playerInfoWrapper.style.display = "flex";
