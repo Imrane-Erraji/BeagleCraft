@@ -1,4 +1,4 @@
-async function getMinecraftSkin(username) {
+async function getSkin(username) {
   try {
     const elyUrl = `http://skinsystem.ely.by/skins/${username}.png`;
     const elyRes = await fetch(elyUrl);
@@ -40,4 +40,4 @@ async function getMinecraftSkin(username) {
   return null;
 }
 
-module.exports = getMinecraftSkin;
+module.exports = { getSkin };

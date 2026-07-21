@@ -3,6 +3,8 @@ const GetUuid = require("../helpers/Player/GetUuid");
 const CheckOnline = require("../helpers/Player/CheckOnline");
 const SendMessage = require("../helpers/Player/SendMsg");
 const { registerPlayer, checkPlayer } = require("../helpers/Db/db");
+const { SaveFile } = require("../helpers/savefile");
+const { getSkin } = require("../helpers/Player/GetSkin");
 
 const JWT_SECRET = process.env.JWT_SECRET || "123456";
 const SERVERTAP_URL = process.env.SERVERTAP_URL || "http://localhost:4567/v1";
@@ -107,7 +109,15 @@ exports.verify = async (req, res) => {
     );
 
     if (!checkPlayer(uuid)) {
-      registerPlayer(uuid, pending.username);
+      getSkin(pending.username).then((skin) => {
+        if (skin) {
+          SaveFile(skin, "Backend/uploads/Skins", `${uuid}.png`);
+        }
+      });
+      registerPlayer(uuid, {
+        username: pending.username,
+        skin: `/uploads/Skins/${uuid}.png`,
+      });
     }
 
     res.cookie("token", token, {
