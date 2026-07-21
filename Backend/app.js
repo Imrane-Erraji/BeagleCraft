@@ -38,7 +38,7 @@ app.use("/uploads", express.static(path.join(__dirname, "uploads")));
 app.use("/css", express.static(path.join(__dirname, "..", "frontend", "css")));
 app.use(
   "/scripts",
-  express.static(path.join(__dirname, "..", "frontend", "getSkinscripts")),
+  express.static(path.join(__dirname, "..", "frontend", "scripts")),
 );
 app.use(
   "/assets",
