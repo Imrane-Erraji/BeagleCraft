@@ -232,6 +232,12 @@ function renderStats(s, username) {
   setStatValue("stat-distance", s.distance);
   setStatValue("stat-playtime", s.playtime);
   
+  // Display player skin
+  const skinView = document.querySelector(".skin-view");
+  if (skinView && s.skin) {
+    skinView.innerHTML = `<img src="${s.skin}" alt="Player skin for ${username}">`;
+  }
+  
   if (homeBtn) homeBtn.textContent = username || s.username || "";
 
   homeContainer.classList.add("active")
