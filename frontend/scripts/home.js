@@ -18,15 +18,15 @@ const verifyError = verifyLoginCard.querySelector("#verify-error");
 const row = document.getElementById("codeRow");
 const inputs = Array.from(row.querySelectorAll(".code-box"));
 
-
 const USERNAME_REGEX = /^[A-Za-z0-9_]{3,16}$/;
 
-userNameCard.style.display = "none";
-verifyLoginCard.style.display = "none";
-playerInfoWrapper.style.display = "none";
-statsWrapper.style.display = "none";
-ranksSectionWrapper.style.display = "none";
-homeContainer.style.display = "flex";
+const viewsToHide = [
+  userNameCard, 
+  verifyLoginCard, 
+  playerInfoWrapper, 
+  statsWrapper, 
+  ranksSectionWrapper
+];
 
 let pendingUsername = "";
 let isVerifying = false;
@@ -107,8 +107,8 @@ async function submitUsername() {
 
     pendingUsername = username;
     clearCodeInputs();
-    userNameCard.style.display = "none";
-    verifyLoginCard.style.display = "flex";
+    userNameCard.classList.remove("active")
+    verifyLoginCard.classList.add("active")
     verifyError.textContent = "";
     inputs[0].focus();
   } catch (err) {
@@ -160,7 +160,7 @@ async function onComplete(code) {
         return;
     }
 
-    verifyLoginCard.style.display = "none";
+    verifyLoginCard.classList.remove("active")
     await loadAndShowStats(data.user?.username || pendingUsername);
   } catch (err) {
     setInputsError(true);
@@ -175,12 +175,6 @@ async function onComplete(code) {
   }
 }
 
-function checkComplete() {
-  if (isCodeComplete()) {
-    onComplete(getCode());
-  }
-}
-
 verifyBtn.addEventListener("click", () => {
   if (!isCodeComplete()) {
     setInputsError(true);
@@ -191,8 +185,8 @@ verifyBtn.addEventListener("click", () => {
 });
 
 backToUsernameLink.addEventListener("click", () => {
-  verifyLoginCard.style.display = "none";
-  userNameCard.style.display = "flex";
+  verifyLoginCard.classList.remove("active")
+  userNameCard.classList.add("active")
   verifyError.textContent = "";
   clearCodeInputs();
   usernameInput.focus();
@@ -240,10 +234,10 @@ function renderStats(s, username) {
   
   if (homeBtn) homeBtn.textContent = username || s.username || "";
 
-  homeContainer.style.display = "grid"; 
-  playerInfoWrapper.style.display = "flex";
-  statsWrapper.style.display = "flex";
-  ranksSectionWrapper.style.display = "block";
+  homeContainer.classList.add("active")
+  playerInfoWrapper.classList.add("active")
+  statsWrapper.classList.add("active")
+  ranksSectionWrapper.classList.add("active")
 }
 
 async function loadAndShowStats(username) {
@@ -255,7 +249,7 @@ async function loadAndShowStats(username) {
     const data = await res.json();
 
     if (!res.ok || !data.success) {
-      userNameCard.style.display = "flex";
+    userNameCard.classList.remove("active")
       if (loginError)
         loginError.textContent = data.message || "Could not load stats.";
       return;
@@ -265,10 +259,10 @@ async function loadAndShowStats(username) {
   
   } catch (err) {
     if (homeBtn) homeBtn.textContent = "login now";
-    userNameCard.style.display = "flex";
-    homeContainer.style.display = "flex";
-    playerInfoWrapper.style.display = "none";
-    ranksSectionWrapper.style.display = "none";
+    userNameCard.classList.add("active")
+    homeContainer.classList.remove("active")
+    playerInfoWrapper.classList.remove("active")
+    ranksSectionWrapper.classList.remove("active")
     if (loginError) loginError.textContent = "Network error loading stats.";
   }
 }
@@ -284,11 +278,11 @@ if (logoutBtn) {
     } catch (err) {
     } finally {
       homeBtn.textContent = "login now"
-      statsWrapper.style.display = "none";
-      homeContainer.style.display = "flex";
-      playerInfoWrapper.style.display = "none";
-      ranksSectionWrapper.style.display = "none";
-      userNameCard.style.display = "flex";
+      homeContainer.classList.remove("active")
+      statsWrapper.classList.remove("active")
+      playerInfoWrapper.classList.remove("active")
+      ranksSectionWrapper.classList.remove("active")
+      userNameCard.classList.add("active")
       usernameInput.value = "";
       pendingUsername = "";
       logoutBtn.disabled = false;
@@ -309,7 +303,7 @@ if (logoutBtn) {
       return
     }
   } catch (err) {}
-  userNameCard.style.display = "flex";
+  userNameCard.classList.add("active")
 })();
 
 // ---------- code input behavior ----------
@@ -324,7 +318,6 @@ inputs.forEach((input, index) => {
     if (digit && index < inputs.length - 1) {
       inputs[index + 1].focus();
     }
-    checkComplete();
   });
 
   input.addEventListener("keydown", (e) => {
@@ -369,7 +362,6 @@ inputs.forEach((input, index) => {
     const nextIndex =
       pasted.length < inputs.length ? pasted.length : inputs.length - 1;
     inputs[nextIndex].focus();
-    checkComplete();
   });
 });
 

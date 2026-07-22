@@ -24,7 +24,6 @@ function focusActiveLoginStep() {
   }
 }
  
-
 document.querySelectorAll('.nav-list.vertical li, .home-btn').forEach(item => {
   item.addEventListener('click', function(e) {
     const targetPage = this.getAttribute('data-link');

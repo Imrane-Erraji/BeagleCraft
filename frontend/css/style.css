@@ -526,17 +526,30 @@ ol li {
 }
 
 /* Home page */
+#home-container{
+  display: flex;
+  /* display: grid; */
+  gap: 20px;
+  font-family: 'OpenSans';
+  align-items: center;
+}
+#home-container.active{
+  /* display: flex; */
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+}
 #login-error, #verify-error{
   font-family: "OpenSans";
   color: red;
   min-height: 1.2em;
 }
-.login-card-form, .verify-card-form, .login-desc-wrapper {
+.login-card-form, .verify-card-form {
   background: var(--white);
   padding: 40px 32px;
   border-radius: 16px;
   box-shadow: var(--box-shadow);
-  display: flex;
+  display: none;
+  /* display: flex; */
   flex-direction: column;
   align-items: center;
   justify-content: center;
@@ -544,11 +557,11 @@ ol li {
   width: 400px;
   text-align: center;
 }
-.login-desc-wrapper #login-desc{
-  font-size: 1.2rem;
-  font-family: "OpenSans";
+.login-card-form.active, .verify-card-form.active {
+  /* display: none; */
+  display: flex;
 }
-.login-card-form button, .verify-card-form button, .login-desc-wrapper #login-btn{
+.login-card-form button, .verify-card-form button{
   width: 100%;
 }
 .login-card-form label, .verify-card-form label {
@@ -648,21 +661,19 @@ ol li {
   pointer-events: none;
   text-decoration: none;
 }
-#home-container{
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
-  gap: 20px;
-  font-family: 'OpenSans';
-  align-items: center;
-}
 .stats-wrapper{
   background: var(--white);
   padding: 35px 25px ;
   border-radius: var(--border-radius);
   box-shadow: var(--box-shadow);
-  display: flex;
+  display: none;
+  /* display: flex; */
   flex-direction: column;
   align-self: stretch;
+}
+.stats-wrapper.active{
+  /* display: none; */
+  display: flex;
 }
 .stats-wrapper .stats-title{
   font-size: 1.2rem;
@@ -711,7 +722,12 @@ ol li {
   padding: 25px;
   flex-direction: column;
   align-self: stretch;
-
+  display: none;
+  /* display: flex; */
+}
+.player-info-wrapper.active{
+  /* display: none; */
+  display: flex;
 }
 .player-info-wrapper #player-username{
   font-family: "OpenSans";
@@ -777,7 +793,14 @@ ol li {
 
 .ranks-section-wrapper{
   grid-column: 1 / -1 ;
+  display: none;
+  /* display: block; */
 }
+.ranks-section-wrapper.active{
+  display: none;
+  /* display: block; */
+}
+
 .ranks-title{
   font-size: 1.2rem;
   font-weight: 700;
