@@ -407,6 +407,10 @@ footer .copyright .author-wrapper div{
   text-align: center;
   color: var(--dark-brown);
   margin-top: 30px ;
+  display: none;
+}
+#leaderboard-desc.active{
+  display: block;
 }
 #leaderboard-desc a{
   color: var(--dark-brown);

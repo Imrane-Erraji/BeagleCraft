@@ -26,7 +26,7 @@ function getCategoryDisplayName(categoryId) {
 function updateLeaderboardDesc() {
   if (!leaderboardDesc) return;
   const loggedIn = typeof isLoggedIn === "function" ? isLoggedIn() : false;
-  leaderboardDesc.style.display = loggedIn ? "none" : "block";
+  leaderboardDesc.classList.toggle("active", !loggedIn);
 }
 
 async function loadLeaderboard(categoryId) {
