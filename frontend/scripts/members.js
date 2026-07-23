@@ -62,13 +62,10 @@ async function loadLeaderboard(categoryId) {
 
       let rankDisplay = entry.rank || index + 1;
       let medalClass = "";
-      if (rankDisplay === 1) medalClass = "gold";
-      else if (rankDisplay === 2) medalClass = "silver";
-      else if (rankDisplay === 3) medalClass = "bronze";
 
       const rankSpan = document.createElement("span");
       rankSpan.className = `rank ${medalClass}`;
-      rankSpan.textContent = `#${rankDisplay}`;
+      rankSpan.textContent = `${rankDisplay}`;
 
       const nameSpan = document.createElement("span");
       nameSpan.className = "name";
@@ -77,6 +74,18 @@ async function loadLeaderboard(categoryId) {
       const valueSpan = document.createElement("span");
       valueSpan.className = "value";
       valueSpan.textContent = entry.score || "0";
+
+      if (rankDisplay === 1) {
+        rankSpan.textContent = "🥇"
+        medalClass = "gold";}
+      else if (rankDisplay === 2) {
+        rankSpan.textContent = "🥈"
+        medalClass = "silver"
+      }
+      else if (rankDisplay === 3){ 
+        rankSpan.textContent = "🥉"
+        medalClass = "bronze"
+      }
 
       li.appendChild(rankSpan);
       li.appendChild(nameSpan);

@@ -396,6 +396,7 @@ footer .copyright .author-wrapper div{
 #leaderboard-container{
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+  grid-auto-rows:min-content;
   gap: 20px;
   font-family: 'OpenSans';
   align-items: center;
@@ -407,7 +408,7 @@ footer .copyright .author-wrapper div{
   box-shadow: var(--box-shadow);
   display: flex;
   flex-direction: column;
-  align-self: stretch;
+  /* align-self: stretch; */
 }
 .members-to-show-list{
   width: 100%;
@@ -415,8 +416,8 @@ footer .copyright .author-wrapper div{
   list-style: none;
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
-  gap: 10px;
+  /* justify-content: space-between; */
+  gap: 15px;
 }
 .members-to-show-list .member-list-item{
   padding: 15px 10px;
@@ -460,6 +461,7 @@ footer .copyright .author-wrapper div{
   flex-direction: column;
   gap: 15px;
   width: 100%;
+  list-style: none;
 }
 .leaderboard-list .leaderboard-item{
   background: var(--light-brown-not-active);
