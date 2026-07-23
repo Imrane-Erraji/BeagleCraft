@@ -1,93 +1,118 @@
-document.addEventListener("DOMContentLoaded", () => {
-  // Maps each list item id to its API endpoint and display info
-  const CATEGORIES = {
-    "most-playtime": {
-      endpoint: "/api/leaderboard/playtime",
-      title: "most playtime",
-    },
-    "most-kills": {
-      endpoint: "/api/leaderboard/kills",
-      title: "most kills",
-    },
-    "most-deaths": {
-      endpoint: "/api/leaderboard/deaths",
-      title: "most deaths",
-    },
-    "richest": {
-      endpoint: "/api/leaderboard/balance",
-      title: "richest",
-    },
-    "most-distance-covered": {
-      endpoint: "/api/leaderboard/distance",
-      title: "most distance covered",
-    },
-  };
+const membersToShowList = document.querySelectorAll(".member-list-item");
+const leaderboardList = document.querySelector(".leaderboard-list");
+const leaderboardTitle = document.querySelector(".leaderboard-title span");
 
-  const memberListItems = document.querySelectorAll(".member-list-item");
-  const leaderboardTitle = document.querySelector(".leaderboard-title span");
-  const leaderboardList = document.querySelector(".leaderboard-list");
+const leaderboardEndpoints = {
+  "most-playtime": "/api/leaderboard/playtime",
+  "most-kills": "/api/leaderboard/kills",
+  "most-deaths": "/api/leaderboard/deaths",
+  "richest": "/api/leaderboard/balance",
+  "most-distance-covered": "/api/leaderboard/distance"
+};
 
-  // --- Render helpers ---
-  function renderLoading() {
-    leaderboardList.innerHTML = `<li class="leaderboard-item">Loading...</li>`;
+const categoryNames = {
+  "most-playtime": "Most Playtime",
+  "most-kills": "Most Kills",
+  "most-deaths": "Most Deaths",
+  "richest": "Richest",
+  "most-distance-covered": "Most Distance Covered"
+};
+
+function getCategoryDisplayName(categoryId) {
+  return categoryNames[categoryId] || categoryId;
+}
+
+async function loadLeaderboard(categoryId) {
+  const endpoint = leaderboardEndpoints[categoryId];
+  
+  if (!endpoint) {
+    console.error(`Unknown category: ${categoryId}`);
+    return;
   }
 
-  function renderError() {
-    leaderboardList.innerHTML = `<li class="leaderboard-item">Failed to load leaderboard.</li>`;
-  }
+  try {
+    leaderboardList.innerHTML = "";
+    leaderboardTitle.textContent = getCategoryDisplayName(categoryId);
 
-  function renderLeaderboard(data) {
-    if (!data || data.length === 0) {
-      leaderboardList.innerHTML = `<li class="leaderboard-item">No data available.</li>`;
+    leaderboardList.innerHTML = '<li class="loading">Loading leaderboard...</li>';
+
+    const res = await fetch(`${API_BASE_URL}${endpoint}`, {
+      method: "GET",
+      headers: { "Content-Type": "application/json" }
+    });
+
+    const data = await res.json();
+
+    if (!res.ok || !data.success) {
+      leaderboardList.innerHTML = `<li class="error">Error loading leaderboard: ${data.message || "Unknown error"}</li>`;
       return;
     }
 
-    leaderboardList.innerHTML = data
-      .map(
-        (entry) => `
-          <li class="leaderboard-item">
-            <span class="leaderboard-item-rank">#${entry.rank}</span>
-            <span class="leaderboard-item-name">${entry.name}</span>
-            <span class="leaderboard-item-value">${entry.value}</span>
-          </li>
-        `
-      )
-      .join("");
-  }
+    leaderboardList.innerHTML = "";
 
-  // --- Fetch + set active category ---
-  async function loadCategory(categoryId) {
-    const category = CATEGORIES[categoryId];
-    if (!category) return;
-
-    // Update active state
-    memberListItems.forEach((item) => item.classList.remove("active"));
-    document.getElementById(categoryId).classList.add("active");
-
-    // Update title
-    leaderboardTitle.textContent = category.title;
-
-    renderLoading();
-
-    try {
-      const response = await fetch(`${API_BASE_URL}${category.endpoint}`);
-      const result = await response.json();
-
-      if (response.ok && result.success) {
-        renderLeaderboard(result.data);
-      } else {
-        renderError();
-      }
-    } catch (error) {
-      renderError();
+    if (!data.data || data.data.length === 0) {
+      leaderboardList.innerHTML = '<li class="empty">No data available</li>';
+      return;
     }
+
+    data.data.forEach((entry, index) => {
+      const li = document.createElement("li");
+      li.className = "leaderboard-item";
+      
+      let rankDisplay = entry.rank || (index + 1);
+      let medalClass = "";
+      if (rankDisplay === 1) medalClass = "gold";
+      else if (rankDisplay === 2) medalClass = "silver";
+      else if (rankDisplay === 3) medalClass = "bronze";
+
+      const rankSpan = document.createElement("span");
+      rankSpan.className = `rank ${medalClass}`;
+      rankSpan.textContent = `#${rankDisplay}`;
+
+      const nameSpan = document.createElement("span");
+      nameSpan.className = "name";
+      nameSpan.textContent = entry.name || "Unknown";
+
+      const valueSpan = document.createElement("span");
+      valueSpan.className = "value";
+      valueSpan.textContent = entry.value || "0";
+
+      li.appendChild(rankSpan);
+      li.appendChild(nameSpan);
+      li.appendChild(valueSpan);
+      
+      leaderboardList.appendChild(li);
+    });
+
+  } catch (err) {
+    console.error("Error fetching leaderboard:", err);
+    leaderboardList.innerHTML = '<li class="error">Failed to load leaderboard. Check if server is running.</li>';
   }
+}
 
-  // --- Event listeners ---
-  memberListItems.forEach((item) => {
-    item.addEventListener("click", () => loadCategory(item.id));
+membersToShowList.forEach(item => {
+  item.addEventListener("click", function() {
+    membersToShowList.forEach(el => el.classList.remove("active"));
+    
+    this.classList.add("active");
+    
+    const categoryId = this.id;
+    loadLeaderboard(categoryId);
   });
+});
 
-  // --- Load default category on page open ---
-  loadCategory("most-kills");
+document.addEventListener("DOMContentLoaded", function() {
+  const mostKillsButton = document.getElementById("most-kills");
+  if (mostKillsButton) {
+    mostKillsButton.classList.add("active");
+    loadLeaderboard("most-kills");
+  }
+});
+
+window.addEventListener("load", function() {
+  const mostKillsButton = document.getElementById("most-kills");
+  if (mostKillsButton && !mostKillsButton.classList.contains("active")) {
+    mostKillsButton.classList.add("active");
+    loadLeaderboard("most-kills");
+  }
 });

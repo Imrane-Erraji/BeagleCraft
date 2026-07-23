@@ -464,10 +464,70 @@ footer .copyright .author-wrapper div{
 .leaderboard-list .leaderboard-item{
   background: var(--light-brown-not-active);
   border-radius: var(--sec-border-radius);
-  padding: 10px ;
+  padding: 10px 15px;
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 15px;
+  font-weight: 500;
+  transition: background-color 0.2s ease;
+}
+
+.leaderboard-list .leaderboard-item:hover{
+  background: var(--light-brown-active);
+}
+
+/* Rank styling */
+.leaderboard-item .rank{
+  min-width: 50px;
+  font-weight: 700;
+  font-size: 1rem;
+  color: var(--dark-brown);
+}
+
+.leaderboard-item .rank.gold{
+  color: #D4AF37;
+  font-weight: 800;
+}
+
+.leaderboard-item .rank.silver{
+  color: #C0C0C0;
+  font-weight: 800;
+}
+
+.leaderboard-item .rank.bronze{
+  color: #CD7F32;
+  font-weight: 800;
+}
+
+.leaderboard-item .name{
+  flex-grow: 1;
+  color: var(--dark-brown);
+  text-overflow: ellipsis;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.leaderboard-item .value{
+  color: var(--dark-brown);
+  font-weight: 700;
+  min-width: 80px;
+  text-align: right;
+}
+
+/* Loading, Error, and Empty states */
+.leaderboard-list .loading,
+.leaderboard-list .error,
+.leaderboard-list .empty{
+  padding: 20px;
+  text-align: center;
+  color: var(--dark-brown);
+  font-weight: 500;
+}
+
+.leaderboard-list .error{
+  color: #d32f2f;
+  background: rgba(211, 47, 47, 0.1);
 }
 
 
