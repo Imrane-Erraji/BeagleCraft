@@ -392,6 +392,86 @@ footer .copyright .author-wrapper div{
   text-decoration:underline;
 }
 
+/* Members page */
+#leaderboard-container{
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+  gap: 20px;
+  font-family: 'OpenSans';
+  align-items: center;
+}
+.members-to-show-wrapper{
+  background: var(--white);
+  padding: 25px ;
+  border-radius: var(--border-radius);
+  box-shadow: var(--box-shadow);
+  display: flex;
+  flex-direction: column;
+  align-self: stretch;
+}
+.members-to-show-list{
+  width: 100%;
+  height: 100%;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 10px;
+}
+.members-to-show-list .member-list-item{
+  padding: 15px 10px;
+  font-size: 1.1rem;
+  text-transform: capitalize;
+  font-weight: 700;
+  border-radius: var(--sec-border-radius);
+  background-color: var(--light-brown-not-active);
+  color: var(--dark-brown);
+  position: relative;
+  
+}
+.members-to-show-list .member-list-item:hover{
+  background-color: var(--light-brown-active);
+}
+.members-to-show-list .member-list-item.active{
+  background-color: var(--light-brown-active);
+  border-left: 10px solid var(--dark-brown);
+}
+
+.leaderboard-wrapper{
+  background: var(--white);
+  padding: 25px ;
+  border-radius: var(--border-radius);
+  box-shadow: var(--box-shadow);
+  display: flex;
+  flex-direction: column;
+  align-self: stretch;
+}
+.leaderboard-title{
+  font-size: 1.2rem;
+  font-family: "OpenSans";
+  color: var(--dark-brown);
+  font-weight: 700;
+  width: 100%;
+  margin-bottom: 10px;
+  text-transform: capitalize;
+}
+.leaderboard-list{
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  width: 100%;
+}
+.leaderboard-list .leaderboard-item{
+  background: var(--light-brown-not-active);
+  border-radius: var(--sec-border-radius);
+  padding: 10px ;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+
+
 /* Vote Page */
 #vote-container {
   display: grid;
@@ -723,11 +803,12 @@ ol li {
   flex-direction: column;
   align-self: stretch;
   display: none;
-  /* display: flex; */
+  /* display: grid; */
+  grid-template-columns: 1fr 1fr;
 }
 .player-info-wrapper.active{
   /* display: none; */
-  display: flex;
+  display: grid;
 }
 .player-info-wrapper #player-username{
   font-family: "OpenSans";
@@ -789,6 +870,15 @@ ol li {
 .player-info-wrapper .logout-btn{
   border: 2px solid var(--white);
   width: 100%;
+}
+
+.skin-view{
+  max-width: 200px;
+  min-width: 150px;
+  margin: 0 auto;
+}
+.skin-view img{
+    width: 100%;
 }
 
 .ranks-section-wrapper{
