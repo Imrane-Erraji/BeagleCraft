@@ -859,7 +859,10 @@ ol li {
   border: 2px solid var(--dark-brown);
 }
 .player-info-wrapper{
-  background-color: var(--dark-brown);
+  background: var(--dark-brown);
+  background: radial-gradient(circle, #C28D63 0%, #95643D 100%);
+  background-size: 200% 200%;
+  animation: shiftLight 5s ease-in-out infinite alternate;
   border-radius: var(--border-radius);
   padding: 25px;
   flex-direction: column;
@@ -867,6 +870,14 @@ ol li {
   display: none;
   /* display: grid; */
   grid-template-columns: 1fr 1fr;
+}
+@keyframes shiftLight {
+  0% {
+    background-position: 0% 0%;
+  }
+  100% {
+    background-position: 100% 100%;
+  }
 }
 .player-info-wrapper.active{
   /* display: none; */
