@@ -401,6 +401,17 @@ footer .copyright .author-wrapper div{
   font-family: 'OpenSans';
   align-items: center;
 }
+#leaderboard-desc{
+  grid-column: 1 /-1;
+  width: 100%;
+  text-align: center;
+  color: var(--dark-brown);
+  margin-top: 30px ;
+}
+#leaderboard-desc a{
+  color: var(--dark-brown);
+  margin-top: 30px ;
+}
 .members-to-show-wrapper{
   background: var(--white);
   padding: 25px ;

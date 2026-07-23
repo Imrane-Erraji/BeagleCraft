@@ -1,6 +1,7 @@
 const membersToShowList = document.querySelectorAll(".member-list-item");
 const leaderboardList = document.querySelector(".leaderboard-list");
 const leaderboardTitle = document.querySelector(".leaderboard-title span");
+const leaderboardDesc = document.getElementById("leaderboard-desc");
 
 const leaderboardEndpoints = {
   "most-playtime": "/api/leaderboard/playtime",
@@ -20,6 +21,12 @@ const categoryNames = {
 
 function getCategoryDisplayName(categoryId) {
   return categoryNames[categoryId] || categoryId;
+}
+
+function updateLeaderboardDesc() {
+  if (!leaderboardDesc) return;
+  const loggedIn = typeof isLoggedIn === "function" ? isLoggedIn() : false;
+  leaderboardDesc.style.display = loggedIn ? "none" : "block";
 }
 
 async function loadLeaderboard(categoryId) {
@@ -117,6 +124,13 @@ document.addEventListener("DOMContentLoaded", function () {
     mostKillsButton.classList.add("active");
     loadLeaderboard("most-kills");
   }
+  updateLeaderboardDesc();
+
+  const homeBtn = document.querySelector('.home-btn');
+  if (homeBtn) {
+    const observer = new MutationObserver(updateLeaderboardDesc);
+    observer.observe(homeBtn, { characterData: true, childList: true, subtree: true });
+  }
 });
 
 window.addEventListener("load", function () {
@@ -125,4 +139,5 @@ window.addEventListener("load", function () {
     mostKillsButton.classList.add("active");
     loadLeaderboard("most-kills");
   }
+  updateLeaderboardDesc();
 });
