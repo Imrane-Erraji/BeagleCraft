@@ -7,12 +7,14 @@ const fs = require("fs");
 const router = express.Router();
 const db = new JSONdb("news.json");
 
-if (!fs.existsSync("./uploads")) {
-  fs.mkdirSync("./uploads");
+const uploadsDir = path.join(__dirname, "..", "uploads");
+
+if (!fs.existsSync(uploadsDir)) {
+  fs.mkdirSync(uploadsDir, { recursive: true });
 }
 
 const storage = multer.diskStorage({
-  destination: "./uploads/",
+  destination: uploadsDir,
   filename: (req, file, cb) => {
     cb(null, Date.now() + path.extname(file.originalname));
   },

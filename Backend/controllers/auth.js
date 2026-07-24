@@ -1,3 +1,4 @@
+const path = require("path");
 const jwt = require("jsonwebtoken");
 const GetUuid = require("../helpers/Player/GetUuid");
 const CheckOnline = require("../helpers/Player/CheckOnline");
@@ -115,7 +116,7 @@ exports.verify = async (req, res) => {
         const skinUrl = await getSkin(pending.username);
         if (skinUrl) {
           // Correctly await the async skin processing function and fix the typo.
-          await skinTo2D(skinUrl, `uploads/Skins/${uuid}.png`, {
+          await skinTo2D(skinUrl, path.join(__dirname, '..', 'uploads', 'Skins', `${uuid}.png`), {
             slim: false,
             view: "front",
             overlay: true,
