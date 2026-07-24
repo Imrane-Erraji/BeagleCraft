@@ -115,7 +115,7 @@ exports.verify = async (req, res) => {
         const skinUrl = await getSkin(pending.username);
         if (skinUrl) {
           // Correctly await the async skin processing function and fix the typo.
-          await skinTo2D(skinUrl, `Backend/uploads/Skins/${uuid}.png`, {
+          await skinTo2D(skinUrl, `uploads/Skins/${uuid}.png`, {
             slim: false,
             view: "front",
             overlay: true,

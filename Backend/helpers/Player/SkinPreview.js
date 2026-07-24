@@ -1,4 +1,6 @@
 const { Jimp, ResizeStrategy } = require("jimp");
+const fs = require("fs");
+const path = require("path");
 
 function buildUV(slim) {
   const armW = slim ? 3 : 4;
@@ -50,6 +52,9 @@ function buildUV(slim) {
  */
 async function skinTo2D(inputPath, outputPath, opts = {}) {
   const { slim = false, view = "front", overlay = true, scale = 14 } = opts;
+
+  const outputDir = path.dirname(outputPath);
+  fs.mkdirSync(outputDir, { recursive: true });
 
   const skin = await Jimp.read(inputPath);
   const isLegacy = skin.bitmap.height === 32;

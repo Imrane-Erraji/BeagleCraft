@@ -1,5 +1,4 @@
 // Imports dependencies
-
 require("dotenv").config();
 const express = require("express");
 const path = require("path");
@@ -13,6 +12,7 @@ const authRoutes = require("./routes/auth");
 const statsRoutes = require("./routes/stats");
 const leaderboardRoutes = require("./routes/leaderboard");
 const newsRoutes = require("./routes/news");
+const getHeadRoutes = require("./routes/GetHead");
 
 // Imports middleware
 const limiter = ratelimiter({
@@ -63,6 +63,7 @@ app.use("/api/auth", authRoutes);
 app.use("/api/stats", statsRoutes);
 app.use("/api/leaderboard", leaderboardRoutes);
 app.use("/api/news", newsRoutes);
+app.use("/api/gethead", getHeadRoutes);
 
 // Error handler
 app.use((err, req, res, next) => {
