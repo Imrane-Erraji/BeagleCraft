@@ -1,3 +1,89 @@
+// Slider logic
+document.addEventListener("DOMContentLoaded", () => {
+  const slider = document.querySelector(".online-players");
+  const prevBtn = document.querySelector(".swipe-left-btn");
+  const nextBtn = document.querySelector(".right-left-btn");
+
+  if (!slider || !prevBtn || !nextBtn) return;
+
+  const getScrollAmount = () => {
+    const firstItem = slider.querySelector("li");
+    if (!firstItem) return 200;
+    const style = getComputedStyle(slider);
+    const gap = parseFloat(style.columnGap || style.gap) || 0;
+    return firstItem.offsetWidth + gap;
+  };
+
+  const updateButtonStates = () => {
+    const maxScroll = slider.scrollWidth - slider.clientWidth;
+    prevBtn.classList.toggle("disabled", slider.scrollLeft <= 0);
+    nextBtn.classList.toggle("disabled", slider.scrollLeft >= maxScroll - 1);
+  };
+
+  prevBtn.addEventListener("click", () => {
+    slider.scrollBy({ left: -getScrollAmount(), behavior: "smooth" });
+  });
+
+  nextBtn.addEventListener("click", () => {
+    slider.scrollBy({ left: getScrollAmount(), behavior: "smooth" });
+  });
+
+  slider.addEventListener("scroll", updateButtonStates);
+  window.addEventListener("resize", updateButtonStates);
+  updateButtonStates();
+});
+
+// Online player logic
+const onlinePlayersList = document.querySelector(".online-players");
+const onlinePlayerCount = document.querySelector(".online-players-number span");
+
+async function loadOnlinePlayers() {
+  if (!onlinePlayersList || !onlinePlayerCount) return;
+
+  onlinePlayersList.innerHTML = '<li class="loading">Loading online players...</li>';
+
+  try {
+    const res = await fetch(`${API_BASE_URL}/api/getonline`, {
+      method: "GET",
+      headers: { "Content-Type": "application/json" },
+    });
+
+    if (!res.ok) {
+      throw new Error(`Status ${res.status}`);
+    }
+
+    const players = await res.json();
+
+    onlinePlayerCount.textContent = `${players.length} / 99`;
+
+    if (players.length === 0) {
+      onlinePlayersList.innerHTML = '<li class="empty">No players online</li>';
+      return;
+    }
+
+    onlinePlayersList.innerHTML = "";
+
+    players.forEach((player) => {
+      const li = document.createElement("li");
+      const head = document.createElement("div");
+      const name = document.createElement("div");
+
+      head.className = "player-head";
+      head.style.backgroundImage = `url('${API_BASE_URL}/api/gethead/${player.uuid}')`;
+
+      name.className = "player-name";
+      name.textContent = player.username || "Unknown";
+
+      li.appendChild(head);
+      li.appendChild(name);
+      onlinePlayersList.appendChild(li);
+    });
+  } catch (err) {
+    onlinePlayerCount.textContent = "0";
+    onlinePlayersList.innerHTML = '<li class="error">Failed to load online players</li>';
+  }
+}
+
 const membersToShowList = document.querySelectorAll(".member-list-item");
 const leaderboardList = document.querySelector(".leaderboard-list");
 const leaderboardTitle = document.querySelector(".leaderboard-title span");
@@ -7,7 +93,7 @@ const leaderboardEndpoints = {
   "most-playtime": "/api/leaderboard/playtime",
   "most-kills": "/api/leaderboard/kills",
   "most-deaths": "/api/leaderboard/deaths",
-  richest: "/api/leaderboard/balance",
+  "richest": "/api/leaderboard/balance",
   "most-distance-covered": "/api/leaderboard/distance",
 };
 
@@ -15,7 +101,7 @@ const categoryNames = {
   "most-playtime": "Most Playtime",
   "most-kills": "Most Kills",
   "most-deaths": "Most Deaths",
-  richest: "Richest",
+  "richest": "Richest",
   "most-distance-covered": "Most Distance Covered",
 };
 
@@ -75,7 +161,11 @@ async function loadLeaderboard(categoryId) {
       rankSpan.textContent = `${rankDisplay}`;
 
       const nameSpan = document.createElement("span");
+      const headDiv = document.createElement("head");
       nameSpan.className = "name";
+      headDiv.className = "head";
+      headDiv.backgroundImage = `url('${API_BASE_URL}/api/gethead/${entry.name.username.uuid}')`;
+      nameSpan.appendChild(headDiv)
       nameSpan.textContent = entry.name.username || "Unknown";
 
       const valueSpan = document.createElement("span");
@@ -125,6 +215,7 @@ document.addEventListener("DOMContentLoaded", function () {
     loadLeaderboard("most-kills");
   }
   updateLeaderboardDesc();
+  loadOnlinePlayers();
 
   const homeBtn = document.querySelector('.home-btn');
   if (homeBtn) {
