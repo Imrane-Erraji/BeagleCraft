@@ -91,7 +91,6 @@ module.exports = async (req, res) => {
       },
     });
   } catch (err) {
-    console.error("Error fetching player stats:", err);
     return res
       .status(500)
       .json({ success: false, message: "Internal Server Error" });
