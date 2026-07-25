@@ -238,7 +238,13 @@ function renderStats(s, username) {
     skinView.innerHTML = `<img src="${s.skin}" alt="Player skin for ${username}">`;
   }
   
-  if (homeBtn) homeBtn.textContent = username || s.username || "";
+  if (homeBtn) {
+    if (typeof setHomeButtonContent === "function") {
+      setHomeButtonContent(username || s.username || "", s.uuid);
+    } else {
+      homeBtn.textContent = username || s.username || "";
+    }
+  }
 
   homeContainer.classList.add("active")
   playerInfoWrapper.classList.add("active")
@@ -264,7 +270,7 @@ async function loadAndShowStats(username) {
     renderStats(data.data, username)
   
   } catch (err) {
-    if (homeBtn) homeBtn.textContent = "login now";
+    if (homeBtn) setHomeButtonContent();
     userNameCard.classList.add("active")
     homeContainer.classList.remove("active")
     playerInfoWrapper.classList.remove("active")
@@ -283,7 +289,7 @@ if (logoutBtn) {
       });
     } catch (err) {
     } finally {
-      homeBtn.textContent = "login now"
+      setHomeButtonContent();
       homeContainer.classList.remove("active")
       statsWrapper.classList.remove("active")
       playerInfoWrapper.classList.remove("active")

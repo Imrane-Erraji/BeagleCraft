@@ -11,6 +11,19 @@ function isLoggedIn() {
   return !!label && label !== "login now";
 }
 
+function setHomeButtonContent(username, uuid) {
+  if (!homeBtn) return;
+  if (!username || !uuid) {
+    homeBtn.innerHTML = "login now";
+    return;
+  }
+  const headUrl = `${API_BASE_URL}/api/gethead/${uuid}`;
+  homeBtn.innerHTML = `
+    <img src="${headUrl}" alt="${username} head" class="home-btn-avatar">
+    <span>${username}</span>
+  `;
+}
+
 function focusActiveLoginStep() {
   const usernameCard = document.querySelector(".login-card-form");
   const verifyCard = document.querySelector(".verify-card-form");
@@ -54,12 +67,13 @@ async function refreshHomeBtnText() {
       credentials: "include",
     });
     const data = await res.json();
-    homeBtn.textContent =
-      res.ok && data.success && data.data?.username
-        ? data.data.username
-        : "login now";
+    if (res.ok && data.success && data.data?.username && data.data?.uuid) {
+      setHomeButtonContent(data.data.username, data.data.uuid);
+    } else {
+      setHomeButtonContent();
+    }
   } catch {
-    homeBtn.textContent = "login now";
+    setHomeButtonContent();
   }
 }
 
