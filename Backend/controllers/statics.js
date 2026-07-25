@@ -78,6 +78,7 @@ module.exports = async (req, res) => {
       success: true,
       data: {
         username,
+        uuid,
         skin: `/uploads/Skins/${uuid}.png`,
         kills: numericKills,
         deaths: numericDeaths,
