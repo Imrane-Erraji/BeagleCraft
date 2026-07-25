@@ -1,38 +1,3 @@
-// Slider logic
-document.addEventListener("DOMContentLoaded", () => {
-  const slider = document.querySelector(".online-players");
-  const prevBtn = document.querySelector(".swipe-left-btn");
-  const nextBtn = document.querySelector(".right-left-btn");
-
-  if (!slider || !prevBtn || !nextBtn) return;
-
-  const getScrollAmount = () => {
-    const firstItem = slider.querySelector("li");
-    if (!firstItem) return 200;
-    const style = getComputedStyle(slider);
-    const gap = parseFloat(style.columnGap || style.gap) || 0;
-    return firstItem.offsetWidth + gap;
-  };
-
-  const updateButtonStates = () => {
-    const maxScroll = slider.scrollWidth - slider.clientWidth;
-    prevBtn.classList.toggle("disabled", slider.scrollLeft <= 0);
-    nextBtn.classList.toggle("disabled", slider.scrollLeft >= maxScroll - 1);
-  };
-
-  prevBtn.addEventListener("click", () => {
-    slider.scrollBy({ left: -getScrollAmount(), behavior: "smooth" });
-  });
-
-  nextBtn.addEventListener("click", () => {
-    slider.scrollBy({ left: getScrollAmount(), behavior: "smooth" });
-  });
-
-  slider.addEventListener("scroll", updateButtonStates);
-  window.addEventListener("resize", updateButtonStates);
-  updateButtonStates();
-});
-
 // Online player logic
 const onlinePlayersList = document.querySelector(".online-players");
 const onlinePlayerCount = document.querySelector(".online-players-number span");
@@ -85,6 +50,41 @@ async function loadOnlinePlayers() {
       '<li class="error">Failed to load online players</li>';
   }
 }
+
+// Slider logic
+document.addEventListener("DOMContentLoaded", () => {
+  const slider = document.querySelector(".online-players");
+  const prevBtn = document.querySelector(".swipe-left-btn");
+  const nextBtn = document.querySelector(".right-left-btn");
+
+  if (!slider || !prevBtn || !nextBtn) return;
+
+  const getScrollAmount = () => {
+    const firstItem = slider.querySelector("li");
+    if (!firstItem) return 200;
+    const style = getComputedStyle(slider);
+    const gap = parseFloat(style.columnGap || style.gap) || 0;
+    return firstItem.offsetWidth + gap;
+  };
+
+  const updateButtonStates = () => {
+    const maxScroll = slider.scrollWidth - slider.clientWidth;
+    prevBtn.classList.toggle("disabled", slider.scrollLeft <= 0);
+    nextBtn.classList.toggle("disabled", slider.scrollLeft >= maxScroll - 1);
+  };
+
+  prevBtn.addEventListener("click", () => {
+    slider.scrollBy({ left: -getScrollAmount(), behavior: "smooth" });
+  });
+
+  nextBtn.addEventListener("click", () => {
+    slider.scrollBy({ left: getScrollAmount(), behavior: "smooth" });
+  });
+
+  slider.addEventListener("scroll", updateButtonStates);
+  window.addEventListener("resize", updateButtonStates);
+  updateButtonStates();
+});
 
 const membersToShowList = document.querySelectorAll(".member-list-item");
 const leaderboardList = document.querySelector(".leaderboard-list");
