@@ -160,13 +160,24 @@ async function loadLeaderboard(categoryId) {
       rankSpan.className = `rank ${medalClass}`;
       rankSpan.textContent = `${rankDisplay}`;
 
-      const nameSpan = document.createElement("span");
+      const nameWrapper = document.createElement("span");
+      nameWrapper.className = "name";
+
       const headDiv = document.createElement("div");
-      nameSpan.className = "name";
       headDiv.className = "head";
-      headDiv.backgroundImage = `url('${API_BASE_URL}/api/gethead/${entry.name.username.uuid}')`;
-      nameSpan.appendChild(headDiv)
-      nameSpan.textContent = entry.name.username || "Unknown";
+      const uuid = entry.uuid || entry.name?.uuid;
+      if (uuid) {
+        headDiv.style.backgroundImage = `url('${API_BASE_URL}/api/gethead/${uuid}')`;
+      }
+
+      const usernameText =
+        typeof entry.name === "string"
+          ? entry.name
+          : entry.name?.username || "Unknown";
+
+      const textNode = document.createTextNode(usernameText);
+      nameWrapper.appendChild(headDiv);
+      nameWrapper.appendChild(textNode);
 
       const valueSpan = document.createElement("span");
       valueSpan.className = "value";
