@@ -40,7 +40,8 @@ const onlinePlayerCount = document.querySelector(".online-players-number span");
 async function loadOnlinePlayers() {
   if (!onlinePlayersList || !onlinePlayerCount) return;
 
-  onlinePlayersList.innerHTML = '<li class="loading">Loading online players...</li>';
+  onlinePlayersList.innerHTML =
+    '<li class="loading">Loading online players...</li>';
 
   try {
     const res = await fetch(`${API_BASE_URL}/api/getonline`, {
@@ -80,7 +81,8 @@ async function loadOnlinePlayers() {
     });
   } catch (err) {
     onlinePlayerCount.textContent = "0";
-    onlinePlayersList.innerHTML = '<li class="error">Failed to load online players</li>';
+    onlinePlayersList.innerHTML =
+      '<li class="error">Failed to load online players</li>';
   }
 }
 
@@ -93,7 +95,7 @@ const leaderboardEndpoints = {
   "most-playtime": "/api/leaderboard/playtime",
   "most-kills": "/api/leaderboard/kills",
   "most-deaths": "/api/leaderboard/deaths",
-  "richest": "/api/leaderboard/balance",
+  richest: "/api/leaderboard/balance",
   "most-distance-covered": "/api/leaderboard/distance",
 };
 
@@ -101,7 +103,7 @@ const categoryNames = {
   "most-playtime": "Most Playtime",
   "most-kills": "Most Kills",
   "most-deaths": "Most Deaths",
-  "richest": "Richest",
+  richest: "Richest",
   "most-distance-covered": "Most Distance Covered",
 };
 
@@ -184,19 +186,18 @@ async function loadLeaderboard(categoryId) {
       valueSpan.textContent = entry.score || "0";
 
       if (rankDisplay === 1) {
-        rankSpan.textContent = "🥇"
-        medalClass = "gold";}
-      else if (rankDisplay === 2) {
-        rankSpan.textContent = "🥈"
-        medalClass = "silver"
-      }
-      else if (rankDisplay === 3){ 
-        rankSpan.textContent = "🥉"
-        medalClass = "bronze"
+        rankSpan.textContent = "🥇";
+        medalClass = "gold";
+      } else if (rankDisplay === 2) {
+        rankSpan.textContent = "🥈";
+        medalClass = "silver";
+      } else if (rankDisplay === 3) {
+        rankSpan.textContent = "🥉";
+        medalClass = "bronze";
       }
 
       li.appendChild(rankSpan);
-      li.appendChild(nameSpan);
+      li.appendChild(nameWrapper);
       li.appendChild(valueSpan);
 
       leaderboardList.appendChild(li);
@@ -228,10 +229,14 @@ document.addEventListener("DOMContentLoaded", function () {
   updateLeaderboardDesc();
   loadOnlinePlayers();
 
-  const homeBtn = document.querySelector('.home-btn');
+  const homeBtn = document.querySelector(".home-btn");
   if (homeBtn) {
     const observer = new MutationObserver(updateLeaderboardDesc);
-    observer.observe(homeBtn, { characterData: true, childList: true, subtree: true });
+    observer.observe(homeBtn, {
+      characterData: true,
+      childList: true,
+      subtree: true,
+    });
   }
 });
 
