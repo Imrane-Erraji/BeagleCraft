@@ -500,14 +500,6 @@ footer .copyright .author-wrapper div{
   background-position: center;
   background-repeat: no-repeat;
 }
-.head {
-  width: 30px;
-  height: 30px;
-  background: var(--light-brown);  
-  background-size: cover;
-  background-position: center;
-  background-repeat: no-repeat;
-}
 
 .player-name {
   font-size: 0.9rem;
@@ -670,6 +662,14 @@ footer .copyright .author-wrapper div{
   display: flex;
   align-items: center;
   gap: 10px;
+}
+.leaderboard-item .name .head{
+  width: 30px;
+  height: 30px;
+  background: var(--light-brown);  
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
 }
 
 .leaderboard-item .value{

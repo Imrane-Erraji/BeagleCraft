@@ -161,7 +161,7 @@ async function loadLeaderboard(categoryId) {
       rankSpan.textContent = `${rankDisplay}`;
 
       const nameSpan = document.createElement("span");
-      const headDiv = document.createElement("head");
+      const headDiv = document.createElement("div");
       nameSpan.className = "name";
       headDiv.className = "head";
       headDiv.backgroundImage = `url('${API_BASE_URL}/api/gethead/${entry.name.username.uuid}')`;
