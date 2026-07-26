@@ -15,6 +15,7 @@ let notAllowedRules = [
   "Evading punishment",
   "Alt farming",
   "Flooding chat",
+  "Gooning",
   "Advertising",
   "Arguing with staff about your punishment. Only in support tickets.",
   "Threats / blackmails",
