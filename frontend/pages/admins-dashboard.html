@@ -77,7 +77,6 @@
   <script>
     'use strict';
 
-    // ---------- Constants ----------
     const ALLOWED_TYPES = ['image/png', 'image/jpeg'];
     const REQUIRED_WIDTH = 1920;
     const REQUIRED_HEIGHT = 1080;
@@ -114,7 +113,7 @@
     const newsSubmitBtn = document.getElementById('news-submit-btn');
     const newsStatus = document.getElementById('news-status');
 
-    let validatedImage = null; 
+    let validatedImage = null;
 
     function clearImagePreview() {
       newsImgPreviewWrap.classList.remove('visible');
@@ -229,31 +228,38 @@
 
       newsSubmitBtn.disabled = true;
       newsSubmitBtn.textContent = 'Adding…';
+      newsStatus.className = 'status-msg';
 
       try {
-        const newsObject = {
-          title,
-          content,
-          image: {
-            name: file.name,
-            type: file.type,
-            size: file.size,
-            width: validatedImage.width,
-            height: validatedImage.height,
-            data: validatedImage.dataUrl
-          },
-          createdAt: new Date().toISOString()
-        };
+        const formData = new FormData();
+        formData.append('title', title);
+        formData.append('content', content);
+        formData.append('photo', file);
 
-        console.log('News data:', newsObject);
-        showStatus(newsStatus, 'News added.', 'success');
+        const response = await fetch(`${API_BASE_URL}/api/news`, {
+          method: 'POST',
+          credentials: 'include',
+          body: formData
+        });
 
-        newsForm.reset();
-        validatedImage = null;
-        clearImagePreview();
+        let data = null;
+        try {
+          data = await response.json();
+        } catch {
+        }
+
+        if (response.ok && data && data.success) {
+          showStatus(newsStatus, data.Message || data.message || 'News added.', 'success');
+          newsForm.reset();
+          validatedImage = null;
+          clearImagePreview();
+        } else {
+          const errMsg = (data && (data.message || data.Message)) || `Request failed with status ${response.status}.`;
+          showStatus(newsStatus, errMsg, 'error');
+        }
       } catch (err) {
         console.error(err);
-        showStatus(newsStatus, 'Something went wrong adding this news item. Please try again.', 'error');
+        showStatus(newsStatus, 'Network error: could not reach the server.', 'error');
       } finally {
         newsSubmitBtn.disabled = false;
         newsSubmitBtn.textContent = 'Add News';
