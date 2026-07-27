@@ -1,0 +1,482 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Test News Post Route</title>
+    <style>
+      :root {
+        --bg: #0f172a;
+        --card-bg: #1e293b;
+        --input-bg: #334155;
+        --text: #e2e8f0;
+        --text-muted: #94a3b8;
+        --accent: #38bdf8;
+        --accent-hover: #0ea5e9;
+        --success: #22c55e;
+        --error: #ef4444;
+        --border: #475569;
+        --radius: 10px;
+        --shadow: 0 4px 24px rgba(0, 0, 0, 0.4);
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family:
+          "Segoe UI",
+          system-ui,
+          -apple-system,
+          sans-serif;
+        background: var(--bg);
+        color: var(--text);
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 20px;
+      }
+
+      .container {
+        background: var(--card-bg);
+        border-radius: 16px;
+        padding: 40px 36px;
+        width: 100%;
+        max-width: 560px;
+        box-shadow: var(--shadow);
+        border: 1px solid var(--border);
+      }
+
+      .header {
+        text-align: center;
+        margin-bottom: 32px;
+      }
+
+      .header .icon {
+        font-size: 44px;
+        margin-bottom: 8px;
+      }
+
+      .header h1 {
+        font-size: 1.6rem;
+        font-weight: 700;
+        letter-spacing: -0.3px;
+      }
+
+      .header p {
+        color: var(--text-muted);
+        font-size: 0.9rem;
+        margin-top: 4px;
+      }
+
+      .badge {
+        display: inline-block;
+        background: #1e3a5f;
+        color: var(--accent);
+        font-size: 0.78rem;
+        font-weight: 600;
+        padding: 4px 12px;
+        border-radius: 20px;
+        margin-top: 10px;
+        letter-spacing: 0.3px;
+        font-family: "SF Mono", "Fira Code", monospace;
+      }
+
+      .form-group {
+        margin-bottom: 20px;
+      }
+
+      .form-group label {
+        display: block;
+        font-weight: 600;
+        font-size: 0.9rem;
+        margin-bottom: 6px;
+        color: #cbd5e1;
+        letter-spacing: 0.2px;
+      }
+
+      .form-group label .required {
+        color: var(--error);
+        margin-left: 2px;
+      }
+
+      .form-group input[type="text"],
+      .form-group textarea {
+        width: 100%;
+        padding: 12px 16px;
+        background: var(--input-bg);
+        border: 1.5px solid var(--border);
+        border-radius: var(--radius);
+        color: var(--text);
+        font-size: 0.95rem;
+        font-family: inherit;
+        transition:
+          border-color 0.2s,
+          box-shadow 0.2s;
+        outline: none;
+        resize: vertical;
+      }
+
+      .form-group input[type="text"]:focus,
+      .form-group textarea:focus {
+        border-color: var(--accent);
+        box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.15);
+      }
+
+      .form-group textarea {
+        min-height: 120px;
+      }
+
+      .file-upload-wrapper {
+        position: relative;
+      }
+
+      .file-upload-wrapper input[type="file"] {
+        position: absolute;
+        inset: 0;
+        opacity: 0;
+        cursor: pointer;
+        z-index: 2;
+      }
+
+      .file-upload-display {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 14px 16px;
+        background: var(--input-bg);
+        border: 2px dashed var(--border);
+        border-radius: var(--radius);
+        cursor: pointer;
+        transition:
+          border-color 0.2s,
+          background 0.2s;
+        min-height: 54px;
+      }
+
+      .file-upload-display:hover,
+      .file-upload-wrapper input[type="file"]:focus + .file-upload-display {
+        border-color: var(--accent);
+        background: #2a3a50;
+      }
+
+      .file-upload-display .upload-icon {
+        font-size: 24px;
+        flex-shrink: 0;
+      }
+
+      .file-upload-display .file-name {
+        color: var(--text-muted);
+        font-size: 0.9rem;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+
+      .file-upload-display .file-name.selected {
+        color: var(--text);
+      }
+
+      .btn-submit {
+        width: 100%;
+        padding: 14px;
+        background: var(--accent);
+        color: #0f172a;
+        font-weight: 700;
+        font-size: 1rem;
+        border: none;
+        border-radius: var(--radius);
+        cursor: pointer;
+        letter-spacing: 0.3px;
+        transition:
+          background 0.2s,
+          transform 0.1s,
+          box-shadow 0.2s;
+        margin-top: 4px;
+      }
+
+      .btn-submit:hover {
+        background: var(--accent-hover);
+        box-shadow: 0 4px 16px rgba(56, 189, 248, 0.3);
+      }
+
+      .btn-submit:active {
+        transform: scale(0.98);
+      }
+
+      .btn-submit:disabled {
+        opacity: 0.5;
+        cursor: not-allowed;
+        pointer-events: none;
+      }
+
+      .response-area {
+        margin-top: 24px;
+        padding: 16px;
+        border-radius: var(--radius);
+        font-family: "SF Mono", "Fira Code", "Courier New", monospace;
+        font-size: 0.85rem;
+        line-height: 1.5;
+        white-space: pre-wrap;
+        word-break: break-word;
+        display: none;
+        max-height: 300px;
+        overflow-y: auto;
+      }
+
+      .response-area.success {
+        display: block;
+        background: #0b2818;
+        border: 1px solid #166534;
+        color: #bbf7d0;
+      }
+
+      .response-area.error {
+        display: block;
+        background: #2e0f0f;
+        border: 1px solid #7f1d1d;
+        color: #fecaca;
+      }
+
+      .spinner {
+        display: inline-block;
+        width: 16px;
+        height: 16px;
+        border: 2px solid transparent;
+        border-top-color: #0f172a;
+        border-radius: 50%;
+        animation: spin 0.6s linear infinite;
+        margin-right: 6px;
+        vertical-align: middle;
+      }
+
+      @keyframes spin {
+        to {
+          transform: rotate(360deg);
+        }
+      }
+
+      .divider {
+        text-align: center;
+        color: var(--text-muted);
+        font-size: 0.78rem;
+        margin: 20px 0 8px;
+        letter-spacing: 0.5px;
+      }
+
+      .url-preview {
+        background: #0c1222;
+        border-radius: 8px;
+        padding: 10px 14px;
+        font-family: "SF Mono", "Fira Code", monospace;
+        font-size: 0.8rem;
+        color: #a5b4fc;
+        word-break: break-all;
+        margin-top: 6px;
+        border: 1px solid #1e293b;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <!-- Header -->
+      <div class="header">
+        <div class="icon">📰</div>
+        <h1>Test News Post Route</h1>
+        <p>Fill in all fields and select a photo to test</p>
+        <span class="badge">POST localhost:3000</span>
+      </div>
+
+      <!-- Form -->
+      <form id="testForm" novalidate>
+        <!-- Title -->
+        <div class="form-group">
+          <label for="title">Title <span class="required">*</span></label>
+          <input
+            type="text"
+            id="title"
+            name="title"
+            placeholder="Enter news title..."
+            required
+            autocomplete="off"
+          />
+        </div>
+
+        <!-- Content -->
+        <div class="form-group">
+          <label for="content">Content <span class="required">*</span></label>
+          <textarea
+            id="content"
+            name="content"
+            placeholder="Enter news content..."
+            required
+          ></textarea>
+        </div>
+
+        <!-- Photo Upload -->
+        <div class="form-group">
+          <label for="photo">Photo <span class="required">*</span></label>
+          <div class="file-upload-wrapper">
+            <input
+              type="file"
+              id="photo"
+              name="photo"
+              accept="image/*"
+              required
+            />
+            <div class="file-upload-display" id="fileDisplay">
+              <span class="upload-icon">🖼️</span>
+              <span class="file-name" id="fileName"
+                >Click to select a photo...</span
+              >
+            </div>
+          </div>
+        </div>
+
+        <!-- Submit Button -->
+        <button type="submit" class="btn-submit" id="submitBtn">
+          🚀 Send POST Request
+        </button>
+      </form>
+
+      <!-- Live URL Preview -->
+      <div class="divider">🔗 REQUEST URL PREVIEW</div>
+      <div class="url-preview" id="urlPreview">
+        http://localhost:3000?title=&content=
+      </div>
+
+      <!-- Response Display -->
+      <div class="response-area" id="responseArea"></div>
+    </div>
+
+    <script>
+      (function () {
+        // ── DOM Elements ──────────────────────────
+        const form = document.getElementById("testForm");
+        const titleInput = document.getElementById("title");
+        const contentInput = document.getElementById("content");
+        const photoInput = document.getElementById("photo");
+        const fileNameSpan = document.getElementById("fileName");
+        const fileDisplay = document.getElementById("fileDisplay");
+        const submitBtn = document.getElementById("submitBtn");
+        const responseArea = document.getElementById("responseArea");
+        const urlPreview = document.getElementById("urlPreview");
+
+        const BASE_URL = "http://localhost:3000";
+
+        // ── Update URL Preview in real time ──────
+        function updateUrlPreview() {
+          const title = encodeURIComponent(titleInput.value.trim());
+          const content = encodeURIComponent(contentInput.value.trim());
+          urlPreview.textContent = `${BASE_URL}/api/news?title=${title}&content=${content}`;
+        }
+
+        titleInput.addEventListener("input", updateUrlPreview);
+        contentInput.addEventListener("input", updateUrlPreview);
+
+        // ── File selection display ────────────────
+        photoInput.addEventListener("change", () => {
+          const file = photoInput.files[0];
+          if (file) {
+            fileNameSpan.textContent = file.name;
+            fileNameSpan.classList.add("selected");
+            fileDisplay.style.borderColor = "#38bdf8";
+          } else {
+            fileNameSpan.textContent = "Click to select a photo...";
+            fileNameSpan.classList.remove("selected");
+            fileDisplay.style.borderColor = "";
+          }
+        });
+
+        // Click on the display area triggers file input
+        fileDisplay.addEventListener("click", (e) => {
+          // Don't trigger if the actual input was clicked
+          if (e.target !== photoInput) {
+            photoInput.click();
+          }
+        });
+
+        // ── Form Submission ───────────────────────
+        form.addEventListener("submit", async (e) => {
+          e.preventDefault();
+
+          // Clear previous response
+          responseArea.className = "response-area";
+          responseArea.style.display = "none";
+          responseArea.textContent = "";
+
+          // ── Validate fields ──────────────────
+          const title = titleInput.value.trim();
+          const content = contentInput.value.trim();
+          const photoFile = photoInput.files[0];
+
+          const errors = [];
+          if (!title) errors.push("• Title is required");
+          if (!content) errors.push("• Content is required");
+          if (!photoFile) errors.push("• Photo file is required");
+
+          if (errors.length > 0) {
+            responseArea.textContent =
+              "⚠️ Validation Error:\n\n" + errors.join("\n");
+            responseArea.classList.add("error");
+            responseArea.style.display = "block";
+            return;
+          }
+
+          // ── Build FormData & query string ────
+          const queryString = `?title=${encodeURIComponent(title)}&content=${encodeURIComponent(content)}`;
+          const fullUrl = `${BASE_URL}/api/news${queryString}`;
+
+          const formData = new FormData();
+          formData.append("photo", photoFile);
+
+          // ── UI: loading state ─────────────────
+          submitBtn.disabled = true;
+          submitBtn.innerHTML = '<span class="spinner"></span> Sending...';
+
+          try {
+            const response = await fetch(fullUrl, {
+              method: "POST",
+              body: formData,
+              // Don't set Content-Type header — browser sets it with boundary for multipart
+            });
+
+            const data = await response.json();
+
+            // ── Display response ──────────────
+            const pretty = JSON.stringify(data, null, 2);
+            responseArea.textContent = `📡 Status: ${response.status} ${response.statusText}\n\n${pretty}`;
+
+            if (response.ok && data.success) {
+              responseArea.classList.add("success");
+              // Optionally reset form on success
+              // form.reset();
+              // fileNameSpan.textContent = 'Click to select a photo...';
+              // fileNameSpan.classList.remove('selected');
+              // fileDisplay.style.borderColor = '';
+              // updateUrlPreview();
+            } else {
+              responseArea.classList.add("error");
+            }
+            responseArea.style.display = "block";
+          } catch (err) {
+            // Network error or server unreachable
+            responseArea.textContent = `❌ Network Error\n\nCould not reach ${BASE_URL}\n\nDetails: ${err.message}\n\nMake sure your server is running on localhost:3000.`;
+            responseArea.classList.add("error");
+            responseArea.style.display = "block";
+          } finally {
+            submitBtn.disabled = false;
+            submitBtn.innerHTML = "🚀 Send POST Request";
+          }
+        });
+
+        // ── Initial URL preview ──────────────────
+        updateUrlPreview();
+      })();
+    </script>
+  </body>
+</html>
