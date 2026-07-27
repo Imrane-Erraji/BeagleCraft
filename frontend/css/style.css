@@ -568,10 +568,13 @@ footer .copyright .author-wrapper div {
 }
 
 .members-to-show-wrapper {
-  background: var(--white);
-  padding: 25px;
+  background: rgba(255, 255, 255, 0.65);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  box-shadow: 0 8px 32px rgba(112, 66, 20, 0.08);
   border-radius: var(--border-radius);
-  box-shadow: var(--box-shadow);
+  padding: 25px;
   display: flex;
   flex-direction: column;
   /* align-self: stretch; */
@@ -604,10 +607,13 @@ footer .copyright .author-wrapper div {
 }
 
 .leaderboard-wrapper {
-  background: var(--white);
-  padding: 25px;
+  background: rgba(255, 255, 255, 0.65);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  box-shadow: 0 8px 32px rgba(112, 66, 20, 0.08);
   border-radius: var(--border-radius);
-  box-shadow: var(--box-shadow);
+  padding: 25px;
   display: flex;
   flex-direction: column;
   align-self: stretch;
@@ -709,6 +715,59 @@ footer .copyright .author-wrapper div {
   background: rgba(211, 47, 47, 0.1);
 }
 
+/* Clinets Page */
+#clients-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 20px;
+  font-family: "OpenSans";
+  align-items: stretch;
+}
+.client-desc-wrapper {
+  grid-column: 1 / -1;
+  font-size: 3rem;
+  font-weight: 800;
+  color: var(--dark-brown);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: max-content;
+}
+.client-desc-wrapper span {
+  position: relative;
+  padding: 20px;
+
+}
+.client-desc-wrapper span::before {
+  content: "";
+  background-color: var(--dark-brown);
+  height: 3px;
+  width: 95%;
+  position: absolute;
+  bottom: 10px;
+  left: 50%;
+  transform: translate(-50%, 0);
+}
+.client-card-wrapper{
+  background: var(--white);
+  border-radius: var(--sec-border-radius);
+  padding: 25px;
+  box-shadow: var(--box-shadow);
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+  display: flex;
+  flex-direction: column;
+  height: fit-content;
+  gap: 20px;
+}
+.client-card-wrapper img{
+  border-radius: var(--sec-border-radius);
+}
+.client-card-wrapper:hover {
+  transform: translateY(-5px);
+}
+
 /* Vote Page */
 #vote-container {
   display: grid;
@@ -719,13 +778,17 @@ footer .copyright .author-wrapper div {
 }
 .vote-desc-wrapper {
   grid-column: 1 / -1;
-  background: var(--white);
-  padding: 30px 25px;
+  padding: 25px 20px;
   border-radius: var(--border-radius);
-  box-shadow: var(--box-shadow);
+  background:
+        linear-gradient(#fbf4ea,#f8eee0);
+  border:1px solid #d8b995;
+      backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+
 }
 .vote-desc-wrapper div {
-  font-size: 1.2rem;
+  font-size: 1.3rem;
   font-weight: 700;
   color: var(--dark-brown);
 }
@@ -733,10 +796,13 @@ footer .copyright .author-wrapper div {
   font-size: 1.1rem;
 }
 .vote-link-card-wrapper {
-  background: var(--white);
+  background: rgba(255, 255, 255, 0.65);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  box-shadow: 0 8px 32px rgba(112, 66, 20, 0.08);
   border-radius: var(--sec-border-radius);
   padding: 20px;
-  box-shadow: var(--box-shadow);
   transition:
     transform 0.2s ease,
     box-shadow 0.2s ease;
@@ -773,10 +839,13 @@ footer .copyright .author-wrapper div {
 
 /* Rules page */
 .rules-desc-wrapper {
-  background: var(--white);
-  padding: 30px 25px;
+  background: rgba(255, 255, 255, 0.65);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  box-shadow: 0 8px 32px rgba(112, 66, 20, 0.08);
   border-radius: var(--border-radius);
-  box-shadow: var(--box-shadow);
+  padding: 30px 25px;
   font-family: "OpenSans";
   margin-bottom: 25px;
 }
@@ -803,10 +872,13 @@ footer .copyright .author-wrapper div {
 }
 .not-allowed-things-wrapper,
 .allowed-things-wrapper {
-  background: var(--white);
+  background: rgba(255, 255, 255, 0.65);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  box-shadow: 0 8px 32px rgba(112, 66, 20, 0.08);
   border-radius: var(--border-radius);
   padding: 30px 25px;
-  box-shadow: var(--box-shadow);
   display: flex;
   flex-direction: column;
   width: 100%;

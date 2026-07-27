@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="author" content="Ziad Mohamed | Imrane Erraji">
-  <title>BeagleCraft | Clients</title>
+  <title>BeagleCraft | Client</title>
   <!-- Links -->
    <link rel="stylesheet" href="/css/style.css">
    <link rel="stylesheet" href="/css/all.min.css">
@@ -27,7 +27,7 @@
         <li ><a href="news.html"><i class="fa-solid fa-bell"></i> news</a></li>
         <li ><a href="rules.html"><i class="fa-solid fa-newspaper"></i> rules</a></li>
         <li ><a href="members.html"><i class="fa-solid fa-user"></i> members</a></li>
-        <li class="active"><a href="clients.html"><i class="fa-solid fa-gamepad"></i> clients</a></li>
+        <li class="active"><a href="client.html"><i class="fa-solid fa-gamepad"></i> client</a></li>
         <li ><a href="vote.html"><i class="fa-solid fa-star"></i> vote</a></li>
       </ul>
 
@@ -41,7 +41,7 @@
           <li data-link="news.html"><i class="fa-solid fa-bell"></i> news</li>
           <li data-link="rules.html"><i class="fa-solid fa-newspaper"></i> rules</li>
           <li data-link="members.html"><i class="fa-solid fa-user"></i> members</li>
-          <li  class="active" data-link="clients.html"><i class="fa-solid fa-gamepad"></i> clients</li>
+          <li  class="active" data-link="client.html"><i class="fa-solid fa-gamepad"></i> client</li>
           <li data-link="vote.html"><i class="fa-solid fa-star"></i> vote</li>
         </ul>
 
@@ -51,6 +51,24 @@
 
     <!-- Main content -->
     <main id="clients-container">
+      <div class="client-desc-wrapper">
+        <span>All Eaglercraft client</span>
+      </div>
+
+      <div class="client-card-wrapper">
+        <img src="/assets/images/tuff-client.png" alt="tuff client">
+        <button data-link="https://drive.google.com/uc?export=download&id=172eeH-Z11jZk8yTE8FtKEdHprZZiIe6Z" class="client-link btn" id="top-eagler-servers">tuff client (1.12)</button>
+      </div>
+
+      <div class="client-card-wrapper">
+        <img src="/assets/images/pixel-client.png" alt="pixel client">
+        <button data-link="https://drive.google.com/uc?export=download&id=1IMIZaNhn-8fkyEO0MH1GfsryoZ7ojKJ-" class="client-link btn" id="top-eagler-servers">pixel client (1.12)</button>
+      </div>
+
+      <div class="client-card-wrapper">
+        <img src="/assets/images/resent-client.png" alt="resent client">
+        <button data-link="https://drive.google.com/uc?export=download&id=1dDAHj7eZOyhLNBlJ2xNMZeZL2XAhO6tz" class="client-link btn" id="top-eagler-servers">resent client (1.8)</button>
+      </div>
 
     </main>
   </div>
@@ -77,7 +95,7 @@
       <div class="footer-content">
         <div class="footer-about-wrapper">
           <div>about us</div>
-          <p id="footer-about">Beaglecraft, the new best eaglercraft server. We have some very fun gamemodes such as SMP / economy, pvp / duels, the pit, bedwars and more to cure boredom. We have a amazing community and we would love you to be part of it too!</p>
+          <p id="footer-about">Beaglecraft, the new best Eaglercraft server. We have some very fun game modes such as SMP / Economy / PvP / Duels / The Pit / BedWars, and more to cure boredom. We have an amazing community, and we would love you to be part of it too!</p>
         </div>
 
       </div>
@@ -93,7 +111,16 @@
     </div>
   </footer>
 
-  <script src="https://cdn.jsdelivr.net/npm/swiper@12/swiper-bundle.min.js"></script>
   <script src="/scripts/main.js"></script>
+  <script>
+    document.querySelectorAll('.client-link').forEach(item => {
+      item.addEventListener('click', function() {
+        const targetPage = this.getAttribute('data-link');
+        if (targetPage){
+          window.location.href = targetPage
+        }
+      });
+    });
+  </script>
 </body>
 </html>
