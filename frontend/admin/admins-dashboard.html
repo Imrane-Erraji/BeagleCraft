@@ -25,8 +25,6 @@
     button:hover:not(:disabled) { opacity: 0.85; }
     button:focus-visible { outline: 2px solid #111; outline-offset: 2px; }
     button:disabled { opacity: 0.4; cursor: not-allowed; }
-    button.secondary { background: #fff; border-color: #ddd; }
-    button.danger { background: #fff; border-color: #f0c2c2; color: #c0392b; padding: 8px 12px; }
 
     .image-preview-wrap { display: none; align-items: center; gap: 12px; margin: 8px 0; }
     .image-preview-wrap.visible { display: flex; }
@@ -39,10 +37,6 @@
     .status-msg.visible { display: block; }
     .status-msg.success { color: #1e7e34; }
     .status-msg.error { color: #c0392b; }
-
-    .validating-text { font-size: 12px; color: #888; margin: 4px 0; display: none; }
-    .validating-text.visible { display: block; }
-
   </style>
 </head>
 <body>
@@ -56,9 +50,9 @@
       <p class="error-text" data-error-for="news-title">Please enter a title.</p>
 
       <label for="news-img">News image</label>
-      <input type="file" id="news-img" name="news-img" accept="image/png,image/jpeg,.png,.jpg,.jpeg" required>
-      <p class="hint">PNG or JPG only &middot; exactly 1920&times;1080px &middot; max 10MB.</p>
-      <p class="validating-text" id="news-img-validating">Checking image…</p>
+      <input type="file" id="news-img" name="news-img" accept="image/*" required>
+      <p class="hint">Select an image to upload.</p>
+      
       <div class="image-preview-wrap" id="news-img-preview-wrap">
         <img class="image-preview" id="news-img-preview" alt="Preview of selected news image">
         <p class="image-meta" id="news-img-meta"></p>
@@ -77,18 +71,11 @@
   <script>
     const API_BASE_URL = `${window.location.protocol}//${window.location.hostname}:${window.location.port === "5500" ? "3000" : window.location.port}`;
 
-    // --- Config ---
-    const REQUIRED_WIDTH = 1920;
-    const REQUIRED_HEIGHT = 1080;
-    const MAX_SIZE_BYTES = 10 * 1024 * 1024; // 10MB
-    const ALLOWED_TYPES = ["image/png", "image/jpeg"];
-
     // --- Elements ---
     const form = document.getElementById("news-form");
     const titleInput = document.getElementById("news-title");
     const contentInput = document.getElementById("news-content");
     const imgInput = document.getElementById("news-img");
-    const imgValidatingText = document.getElementById("news-img-validating");
     const imgPreviewWrap = document.getElementById("news-img-preview-wrap");
     const imgPreview = document.getElementById("news-img-preview");
     const imgMeta = document.getElementById("news-img-meta");
@@ -100,8 +87,6 @@
       "news-img": document.querySelector('[data-error-for="news-img"]'),
       "news-content": document.querySelector('[data-error-for="news-content"]'),
     };
-
-    let imageValidation = { valid: false, file: null };
 
     // --- Helpers ---
     function showFieldError(fieldId, message) {
@@ -133,85 +118,26 @@
       statusMsg.className = "status-msg";
     }
 
-    function formatBytes(bytes) {
-      const mb = bytes / (1024 * 1024);
-      return `${mb.toFixed(2)}MB`;
-    }
-
     function resetImagePreview() {
       imgPreviewWrap.classList.remove("visible");
       imgPreview.src = "";
       imgMeta.innerHTML = "";
     }
 
-    function getImageDimensions(objectUrl) {
-      return new Promise((resolve, reject) => {
-        const probe = new Image();
-        probe.onload = () => resolve({ width: probe.naturalWidth, height: probe.naturalHeight });
-        probe.onerror = () => reject(new Error("Could not read image dimensions."));
-        probe.src = objectUrl;
-      });
-    }
-
-    // --- Image validation on file selection ---
-    imgInput.addEventListener("change", async () => {
-      const file = imgInput.files && imgInput.files[0];
-      imageValidation = { valid: false, file: null };
+    // --- Simple Image Preview ---
+    imgInput.addEventListener("change", () => {
+      const file = imgInput.files[0];
       resetImagePreview();
       showFieldError("news-img", null);
-      imgValidatingText.classList.remove("visible");
 
-      if (!file) {
-        showFieldError("news-img", "Please choose an image file.");
-        return;
-      }
-
-      // 1. Type check
-      if (!ALLOWED_TYPES.includes(file.type)) {
-        showFieldError("news-img", "Only PNG or JPG images are allowed.");
-        imgInput.value = "";
-        return;
-      }
-
-      // 2. Size check
-      if (file.size > MAX_SIZE_BYTES) {
-        showFieldError("news-img", `Image is too large (${formatBytes(file.size)}). Max allowed is 10MB.`);
-        imgInput.value = "";
-        return;
-      }
-
-      // 3. Dimension check (async, needs the image to actually load)
-      imgValidatingText.classList.add("visible");
-      const objectUrl = URL.createObjectURL(file);
-
-      try {
-        const { width, height } = await getImageDimensions(objectUrl);
-
-        if (width !== REQUIRED_WIDTH || height !== REQUIRED_HEIGHT) {
-          showFieldError(
-            "news-img",
-            `Image must be exactly ${REQUIRED_WIDTH}x${REQUIRED_HEIGHT}px (yours is ${width}x${height}px).`
-          );
-          imgInput.value = "";
-          URL.revokeObjectURL(objectUrl);
-          return;
-        }
-
-        // All checks passed
-        imageValidation = { valid: true, file };
+      if (file) {
+        const objectUrl = URL.createObjectURL(file);
         imgPreview.src = objectUrl;
         imgMeta.innerHTML = `
           <strong>${file.name}</strong><br>
-          ${width}&times;${height}px &middot; ${formatBytes(file.size)}<br>
-          <span class="ok">&#10003; Looks good</span>
+          <span class="ok">&#10003; Ready for upload</span>
         `;
         imgPreviewWrap.classList.add("visible");
-      } catch (err) {
-        showFieldError("news-img", "Could not read this image. Please choose a different file.");
-        imgInput.value = "";
-        URL.revokeObjectURL(objectUrl);
-      } finally {
-        imgValidatingText.classList.remove("visible");
       }
     });
 
@@ -224,14 +150,15 @@
       let firstInvalid = null;
       let hasError = false;
 
+      // Basic empty field checks
       if (!titleInput.value.trim()) {
         showFieldError("news-title", "Please enter a title.");
         hasError = true;
         firstInvalid = firstInvalid || titleInput;
       }
 
-      if (!imageValidation.valid || !imageValidation.file) {
-        showFieldError("news-img", "Please choose a valid image (PNG/JPG, 1920x1080, max 10MB).");
+      if (!imgInput.files[0]) {
+        showFieldError("news-img", "Please choose an image file.");
         hasError = true;
         firstInvalid = firstInvalid || imgInput;
       }
@@ -247,10 +174,11 @@
         return;
       }
 
+      // Build data and push
       const formData = new FormData();
       formData.append("title", titleInput.value.trim());
       formData.append("content", contentInput.value.trim());
-      formData.append("photo", imageValidation.file);
+      formData.append("photo", imgInput.files[0]); 
 
       submitBtn.disabled = true;
       const originalBtnText = submitBtn.textContent;
@@ -266,14 +194,12 @@
         let data = null;
         try {
           data = await response.json();
-        } catch (_) {
-        }
+        } catch (_) {}
 
         if (response.ok && data && data.success) {
           showStatus(data.Message || data.message || "News added successfully!", "success");
           form.reset();
           resetImagePreview();
-          imageValidation = { valid: false, file: null };
         } else {
           const errMessage = (data && (data.message || data.Message)) || `Request failed (${response.status})`;
           showStatus(errMessage, "error");
