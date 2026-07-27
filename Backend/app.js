@@ -14,6 +14,7 @@ const leaderboardRoutes = require("./routes/leaderboard");
 const newsRoutes = require("./routes/news");
 const getHeadRoutes = require("./routes/GetHead");
 const GetOnline = require("./routes/GetOnline");
+const adminRoutes = require("./routes/admin");
 
 // Imports middleware
 const limiter = ratelimiter({
@@ -66,6 +67,7 @@ app.use("/api/leaderboard", leaderboardRoutes);
 app.use("/api/news", newsRoutes);
 app.use("/api/gethead", getHeadRoutes);
 app.use("/api/GetOnline", GetOnline);
+app.use("/admin", adminRoutes);
 
 // Error handler
 app.use((err, req, res, next) => {

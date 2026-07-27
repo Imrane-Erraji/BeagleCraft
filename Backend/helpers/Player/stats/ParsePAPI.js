@@ -19,10 +19,7 @@ module.exports = async (uuid, placeholder) => {
     return response.data;
   } catch (error) {
     const errorMsg = error.response?.data || error.message;
-    console.error(
-      `[Error] Failed to parse ${placeholder} for ${uuid}:`,
-      errorMsg,
-    );
+    console.error(`[ERROR] Servertap API error: `);
     return "0";
   }
 };

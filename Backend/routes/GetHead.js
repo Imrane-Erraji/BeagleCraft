@@ -16,6 +16,10 @@ router.get("/:uuid", async (req, res) => {
     `${uuid}.png`,
   );
 
+  if (!fs.existsSync(skinPath)) {
+    return res.status(404).send("Skin not found");
+  }
+
   const skinBuffer = await fs.promises.readFile(skinPath);
 
   const headBuffer = await getHeadBuffer(skinBuffer);

@@ -45,12 +45,6 @@ module.exports = async (req, res) => {
       walk,
       timeSinceDeath,
     ] = await Promise.all([
-      axios.get(`${SERVERTAP_URL}/players/${uuid}`, {
-        headers: {
-          accept: "application/json",
-          key: API_KEY,
-        },
-      }),
       parse(uuid, "%statistic_minutes_played%"),
       parse(uuid, "%statistic_player_kills%"),
       parse(uuid, "%statistic_deaths%"),
@@ -92,6 +86,7 @@ module.exports = async (req, res) => {
       },
     });
   } catch (err) {
+    console.error(err);
     return res
       .status(500)
       .json({ success: false, message: "Internal Server Error" });
