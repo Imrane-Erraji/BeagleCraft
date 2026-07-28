@@ -6,26 +6,21 @@
     <title>News Dashboard — Create Post</title>
     <style>
       :root {
-        --bg: rgba(230, 192, 165, 0.2);
-        --card-bg: rgba(230, 192, 165, 0.2);
+        --bg: rgba(206, 168, 141, 0.4);
         --text: #1a1a2e;
         --text-secondary: #555;
-        --border: #e0e4ea;
         --primary: #95643d;
         --primary-hover: #956f3d;
         --success: #2ec4b6;
         --error: #e63946;
-        --radius: 12px;
-        --shadow: 0 4px 24px rgba(0, 0, 0, 0.06);
-        --transition: 0.2s ease;
+        --border: #e2d9d0;
+        --transition: all 0.2s ease;
       }
-
       * {
         margin: 0;
         padding: 0;
         box-sizing: border-box;
       }
-
       body {
         font-family:
           "Inter",
@@ -41,7 +36,6 @@
         justify-content: center;
         padding: 2rem;
       }
-
       .dashboard {
         width: 100%;
         max-width: 680px;
@@ -49,22 +43,8 @@
         flex-direction: column;
         gap: 1.5rem;
       }
-
-      /* Header */
       .dashboard-header {
         text-align: center;
-      }
-      .dashboard-header .icon-circle {
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        width: 52px;
-        height: 52px;
-        border-radius: 50%;
-        background: rgba(206, 168, 141, 0.4);
-        color: var(--primary);
-        font-size: 1.5rem;
-        margin-bottom: 0.5rem;
       }
       .dashboard-header h1 {
         font-size: 1.7rem;
@@ -79,11 +59,13 @@
 
       /* Card */
       .card {
-        background: var(--card-bg);
-        border-radius: var(--radius);
-        box-shadow: var(--shadow);
+        background: rgba(255, 255, 255, 0.65);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        border: 1px solid rgba(255, 255, 255, 0.8);
+        box-shadow: 0 8px 32px rgba(112, 66, 20, 0.08);
+        border-radius: 25px;
         padding: 2rem 2rem 2.2rem;
-        border: 1px solid var(--border);
       }
 
       /* Form */
@@ -104,32 +86,27 @@
       }
       .form-group input[type="text"],
       .form-group textarea {
+        border: 2px solid rgba(255, 255, 255, 0.8);
         width: 100%;
         padding: 0.75rem 1rem;
-        border: 1.5px solid var(--border);
-        border-radius: 8px;
+        border-radius: 10px;
         font-size: 0.95rem;
         font-family: inherit;
         color: var(--text);
-        background: rgba(206, 168, 141, 0.4);
+        background: white;
         transition: var(--transition);
         outline: none;
         resize: vertical;
       }
       .form-group input[type="text"]:focus,
       .form-group textarea:focus {
-        border-color: var(--primary);
+        border-color: #95643d;
         background: #fff;
         box-shadow: 0 0 0 3px rgba(230, 192, 165, 0.2);
       }
       .form-group textarea {
         min-height: 140px;
         line-height: 1.6;
-      }
-      .form-group .hint {
-        font-size: 0.78rem;
-        color: #888;
-        margin-top: 0.3rem;
       }
 
       /* File Upload */
@@ -140,7 +117,7 @@
         display: flex;
         align-items: center;
         gap: 1rem;
-        border: 2px dashed var(--border);
+        border: 2px dashed #95643d;
         border-radius: 8px;
         padding: 1.2rem 1.4rem;
         cursor: pointer;
@@ -149,22 +126,27 @@
         flex-wrap: wrap;
       }
       .file-upload-area:hover {
-        border-color: var(--primary);
-        background: rgba(206, 168, 141, 0.4);
+        background: rgba(206, 168, 141, 0.2);
       }
+      .file-upload-area.dragover {
+        background: rgba(206, 168, 141, 0.3);
+        border-color: var(--primary-hover);
+      }
+      .file-upload-area ul {
+        font-size: 0.8rem;
+        padding-left: 15px;
+        color: #777;
+      }
+
       .file-upload-area.has-file {
         border-style: solid;
         border-color: var(--success);
         background: #f8fffb;
       }
-      .file-upload-area .upload-icon {
-        font-size: 1.8rem;
-        color: #aaa;
-        flex-shrink: 0;
-        transition: var(--transition);
-      }
-      .file-upload-area.has-file .upload-icon {
-        color: var(--success);
+      .file-upload-area.has-error {
+        border-style: solid;
+        border-color: var(--error);
+        background: #fff8f8;
       }
       .file-upload-area .upload-text {
         flex: 1;
@@ -179,6 +161,16 @@
         font-size: 0.78rem;
         color: #888;
       }
+      .file-meta {
+        display: none;
+        font-size: 0.78rem;
+        color: #666;
+        margin-top: 0.3rem;
+        gap: 0.6rem;
+      }
+      .file-meta.visible {
+        display: flex;
+      }
       .file-upload-area input[type="file"] {
         position: absolute;
         opacity: 0;
@@ -189,13 +181,14 @@
         cursor: pointer;
       }
       .image-preview {
-        width: 64px;
-        height: 64px;
+        width: 96px;
+        height: 54px;
         border-radius: 8px;
         object-fit: cover;
         border: 1px solid var(--border);
         flex-shrink: 0;
         display: none;
+        background: #eee;
       }
       .image-preview.visible {
         display: block;
@@ -212,6 +205,8 @@
         border-radius: 4px;
         transition: var(--transition);
         display: none;
+        position: relative;
+        z-index: 2;
       }
       .remove-photo-btn.visible {
         display: inline-block;
@@ -299,6 +294,24 @@
       .toast.hidden {
         display: none;
       }
+
+      /* Inline field errors */
+      .field-error {
+        display: none;
+        color: var(--error);
+        font-size: 0.8rem;
+        margin-top: 0.4rem;
+        font-weight: 500;
+        line-height: 1.4;
+      }
+      .field-error.visible {
+        display: block;
+      }
+      .form-group input.invalid,
+      .form-group textarea.invalid {
+        border-color: var(--error) !important;
+        background: #fff8f8;
+      }
       @keyframes slideIn {
         from {
           opacity: 0;
@@ -326,12 +339,11 @@
     </style>
   </head>
   <body>
-    <div class="dashboard">
+    <main class="dashboard">
       <!-- Header -->
       <div class="dashboard-header">
-        <div class="icon-circle">📰</div>
         <h1>Admin Dashboard</h1>
-        <p>Create and publish a new article</p>
+        <p>Create and publish a new news</p>
       </div>
 
       <!-- Toast Message -->
@@ -342,16 +354,16 @@
         <form id="newsForm" novalidate>
           <!-- Title -->
           <div class="form-group">
-            <label for="title">Headline <span class="required">*</span></label>
+            <label for="title">Title <span class="required">*</span></label>
             <input
               type="text"
               id="title"
               name="title"
-              placeholder="Enter news headline..."
+              placeholder="Enter news title..."
               maxlength="200"
               required
             />
-            <span class="hint">A compelling headline grabs attention.</span>
+            <div class="field-error" id="titleError"></div>
           </div>
 
           <!-- Content -->
@@ -365,9 +377,7 @@
               placeholder="Write the full article here..."
               required
             ></textarea>
-            <span class="hint"
-              >Supports plain text. Minimum 20 characters recommended.</span
-            >
+            <div class="field-error" id="contentError"></div>
           </div>
 
           <!-- Photo Upload -->
@@ -375,10 +385,17 @@
             <label>Featured Photo <span class="required">*</span></label>
             <div class="file-upload-wrapper">
               <div class="file-upload-area" id="fileUploadArea">
-                <span class="upload-icon">🖼️</span>
                 <div class="upload-text">
                   <strong id="fileLabel">Choose an image</strong>
-                  <span>JPG, PNG or GIF — max 10MB</span>
+                  <ul class="img-req">
+                    <li>JPG or PNG only</li>
+                    <li>Landscape images only</li>
+                    <li>Max 10MB</li>
+                  </ul>
+                  <div class="file-meta" id="fileMeta">
+                    <span id="dimsLabel"></span>
+                    <span id="sizeLabel"></span>
+                  </div>
                 </div>
                 <img
                   id="imagePreview"
@@ -397,21 +414,22 @@
                   type="file"
                   id="photo"
                   name="photo"
-                  accept="image/jpeg,image/png,image/webp"
+                  accept=".png,.jpg,.jpeg,image/png,image/jpeg"
                   required
                 />
               </div>
+              <div class="field-error" id="photoError"></div>
             </div>
           </div>
 
           <!-- Submit -->
           <button type="submit" class="submit-btn" id="submitBtn">
-            <span class="btn-text">🚀 Publish News Post</span>
+            <span class="btn-text">Publish News</span>
             <span class="spinner"></span>
           </button>
         </form>
       </div>
-    </div>
+    </main>
 
     <script src="/scripts/dashboard.js"></script>
   </body>
