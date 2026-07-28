@@ -32,7 +32,6 @@ module.exports = async (req, res) => {
     const { username } = req.user;
 
     const [
-      playerResponse,
       playtime,
       kills,
       deaths,
