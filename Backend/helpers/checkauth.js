@@ -1,7 +1,7 @@
 const jwt = require("jsonwebtoken");
 const cookieParser = require("cookie-parser");
 
-const JWT_SECRET = process.env.JWT_SECRET || "123456";
+const JWT_SECRET = process.env.JWT_SECRET;
 
 module.exports = (req, res, next) => {
   const token = req.cookies.token;

@@ -4,8 +4,8 @@ const axios = require("axios");
 const { getAll } = require("../helpers/Db/db");
 const { format } = require("../helpers/formater.js");
 
-const API_KEY = process.env.SERVERTAP_KEY || "123456";
-const SERVERTAP_URL = process.env.SERVERTAP_URL || "http://localhost:4567/v1";
+const API_KEY = process.env.SERVERTAP_KEY;
+const SERVERTAP_URL = process.env.SERVERTAP_URL;
 
 async function getUuidByUsername(username) {
   const players = await getAll();

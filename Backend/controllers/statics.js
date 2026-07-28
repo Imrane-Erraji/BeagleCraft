@@ -3,8 +3,8 @@ const axios = require("axios");
 const abbreviate = require("number-abbreviate");
 const { format } = require("../helpers/formater");
 
-const API_KEY = process.env.SERVERTAP_KEY || "123456";
-const SERVERTAP_URL = process.env.SERVERTAP_URL || "http://localhost:4567/v1";
+const API_KEY = process.env.SERVERTAP_KEY;
+const SERVERTAP_URL = process.env.SERVERTAP_URL;
 
 function cmToKm(cm) {
   const km = cm / 100000;

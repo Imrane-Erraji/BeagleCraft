@@ -1,7 +1,7 @@
 const axios = require("axios");
 
-const SERVERTAP_URL = process.env.SERVERTAP_URL || "http://localhost:4567/v1";
-const SERVERTAP_KEY = process.env.SERVERTAP_KEY || "123456";
+const SERVERTAP_URL = process.env.SERVERTAP_URL;
+const SERVERTAP_KEY = process.env.SERVERTAP_KEY;
 
 async function checkOnline(uuid) {
   try {

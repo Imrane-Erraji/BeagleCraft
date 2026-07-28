@@ -8,9 +8,9 @@ const { registerPlayer, checkPlayer } = require("../helpers/Db/db");
 const { getSkin } = require("../helpers/Player/GetSkin");
 const { skinTo2D } = require("../helpers/Player/SkinPreview");
 
-const JWT_SECRET = process.env.JWT_SECRET || "123456";
-const SERVERTAP_URL = process.env.SERVERTAP_URL || "http://localhost:4567/v1";
-const SERVERTAP_KEY = process.env.SERVERTAP_KEY || "123456";
+const JWT_SECRET = process.env.JWT_SECRET;
+const SERVERTAP_URL = process.env.SERVERTAP_URL;
+const SERVERTAP_KEY = process.env.SERVERTAP_KEY;
 
 const pendingCodes = new Map();
 
@@ -37,6 +37,7 @@ exports.login = async (req, res) => {
           "Username not found , this username have ever played BeagleBraft ?",
       });
     }
+    JWT_SECRET;
 
     if (!Online) {
       return res.status(400).json({
@@ -103,25 +104,26 @@ exports.verify = async (req, res) => {
         uuid,
         username: pending.username,
       },
-      //process.env.JWT_SECRET,
-      "123456",
+      JWT_SECRET,
       {
         expiresIn: "30d",
       },
     );
 
-    // Assuming checkPlayer is async, which is common for DB operations.
     if (!(await checkPlayer(uuid))) {
       try {
         const skinUrl = await getSkin(pending.username);
         if (skinUrl) {
-          // Correctly await the async skin processing function and fix the typo.
-          await skinTo2D(skinUrl, path.join(__dirname, '..', 'uploads', 'Skins', `${uuid}.png`), {
-            slim: false,
-            view: "front",
-            overlay: true,
-            scale: 16,
-          });
+          await skinTo2D(
+            skinUrl,
+            path.join(__dirname, "..", "uploads", "Skins", `${uuid}.png`),
+            {
+              slim: false,
+              view: "front",
+              overlay: true,
+              scale: 16,
+            },
+          );
         }
       } catch (err) {
         console.error("Error getting or processing skin:", err);
