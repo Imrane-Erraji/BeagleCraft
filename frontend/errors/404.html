@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>404 — Baegle Craft</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --background-color: rgba(230, 192, 165, 0.2);
+    --main-font: "OpenSans", "Open Sans", sans-serif;
+    --sub-font: "Poppins", sans-serif;
+    --dark-brown: #95643d;
+    --light-brown: rgba(206, 168, 141, 0.4);
+    --light-brown-not-active: rgba(206, 168, 141, 0.2);
+    --light-brown-active: rgba(206, 168, 141, 0.65);
+    --white: #ffffff;
+    --black: #000000;
+    --box-shadow: 2px 8px 3.7px 0px rgba(0, 0, 0, 0.25);
+    --border-radius: 25px;
+    --sec-border-radius: 12px;
+    --tiny-border-radius: 8px;
+  }
+
+  *{ box-sizing: border-box; }
+
+  html, body{
+    margin:0; padding:0; height:100%;
+  }
+
+  body{
+    font-family: var(--main-font);
+    background:
+      radial-gradient(circle at 8% 12%, var(--light-brown-not-active) 0%, transparent 40%),
+      radial-gradient(circle at 92% 20%, var(--light-brown) 0%, transparent 38%),
+      radial-gradient(circle at 15% 88%, var(--light-brown-not-active) 0%, transparent 42%),
+      var(--white);
+    min-height: 100vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding: 32px 20px;
+    color: var(--black);
+  }
+
+  .card{
+    background: var(--background-color);
+    background-color: #fdf9f6;
+    border-radius: var(--border-radius);
+    box-shadow: var(--box-shadow);
+    max-width: 560px;
+    width: 100%;
+    padding: clamp(28px, 6vw, 56px);
+    text-align: center;
+    position: relative;
+  }
+
+  .eyebrow{
+    font-family: var(--sub-font);
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    font-size: 12px;
+    color: var(--dark-brown);
+    margin: 0 0 18px;
+  }
+
+  .code-row{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap: clamp(4px, 2vw, 14px);
+    margin: 0 0 22px;
+  }
+
+  .digit{
+    font-family: var(--sub-font);
+    font-weight: 700;
+    font-size: clamp(56px, 14vw, 92px);
+    color: var(--dark-brown);
+    line-height: 1;
+  }
+
+  .bagel{
+    width: clamp(56px, 14vw, 92px);
+    height: clamp(56px, 14vw, 92px);
+    display:block;
+  }
+
+  @keyframes spin{
+    from{ transform: rotate(0deg); }
+    to{ transform: rotate(360deg); }
+  }
+
+  h1{
+    font-family: var(--sub-font);
+    font-weight: 600;
+    font-size: clamp(20px, 3.4vw, 26px);
+    margin: 0 0 12px;
+    color: var(--black);
+  }
+
+  p.body-copy{
+    font-family: var(--main-font);
+    font-size: 15px;
+    line-height: 1.6;
+    color: rgba(0,0,0,0.65);
+    margin: 0 0 30px;
+  }
+
+  .crumb{
+    position:absolute;
+    border-radius: 50%;
+    background: var(--light-brown-active);
+    opacity: .55;
+  }
+  .crumb.c1{ width:10px; height:10px; top:22px; left:34px; }
+  .crumb.c2{ width:6px; height:6px; top:40px; left:52px; }
+  .crumb.c3{ width:8px; height:8px; bottom:26px; right:40px; }
+
+  footer.note{
+    margin-top: 26px;
+    font-family: var(--main-font);
+    font-size: 12px;
+    color: rgba(0,0,0,0.4);
+  }
+</style>
+</head>
+<body>
+
+  <main class="card">
+    <span class="crumb c1"></span>
+    <span class="crumb c2"></span>
+    <span class="crumb c3"></span>
+
+    <p class="eyebrow">Craft Notice</p>
+
+    <div class="code-row" aria-hidden="true">
+      <span class="digit">4</span>
+      <svg class="bagel" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Bagel illustration standing in for the zero in 404">
+        <circle cx="50" cy="50" r="46" fill="var(--dark-brown)"/>
+        <circle cx="50" cy="50" r="46" fill="none" stroke="rgba(0,0,0,0.12)" stroke-width="2"/>
+        <circle cx="50" cy="50" r="17" fill="#fdf9f6"/>
+        <ellipse cx="34" cy="30" rx="4.5" ry="2.6" fill="var(--light-brown-active)" transform="rotate(-20 34 30)"/>
+        <ellipse cx="60" cy="24" rx="4.5" ry="2.6" fill="var(--light-brown-active)" transform="rotate(15 60 24)"/>
+        <ellipse cx="76" cy="46" rx="4.5" ry="2.6" fill="var(--light-brown-active)" transform="rotate(70 76 46)"/>
+        <ellipse cx="66" cy="72" rx="4.5" ry="2.6" fill="var(--light-brown-active)" transform="rotate(-30 66 72)"/>
+        <ellipse cx="36" cy="74" rx="4.5" ry="2.6" fill="var(--light-brown-active)" transform="rotate(20 36 74)"/>
+        <ellipse cx="20" cy="52" rx="4.5" ry="2.6" fill="var(--light-brown-active)" transform="rotate(80 20 52)"/>
+      </svg>
+      <span class="digit">4</span>
+    </div>
+
+    <h1>This page got baked out of the batch.</h1>
+    <p class="body-copy">
+      The page you're looking for isn't on the rack. It may have moved,
+      changed its name, or never come out of the oven in the first place.
+    </p>
+
+    <footer class="note">Error 404 · Baegle Craft</footer>
+  </main>
+
+  <script>
+    (function () {
+      var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (reduceMotion) return;
+
+      document.querySelectorAll('.bagel').forEach(function (bagel) {
+        bagel.style.animation = 'spin 4s linear infinite';
+      });
+    })();
+  </script>
+
+</body>
+</html>

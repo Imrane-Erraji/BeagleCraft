@@ -228,7 +228,6 @@
     e.preventDefault();
     fileUploadArea.classList.remove("dragover");
     if (e.dataTransfer.files && e.dataTransfer.files.length) {
-      // Sync with the actual input so form submission still works
       photoInput.files = e.dataTransfer.files;
       processFile(e.dataTransfer.files[0]);
     }

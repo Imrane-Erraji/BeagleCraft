@@ -5,8 +5,9 @@ const onlinePlayerCount = document.querySelector(".online-players-number span");
 async function loadOnlinePlayers() {
   if (!onlinePlayersList || !onlinePlayerCount) return;
 
-  onlinePlayersList.innerHTML =
-    '<li class="loading">Loading online players...</li>';
+  onlinePlayersList.classList.add("loading")
+  onlinePlayersList.innerHTML ='Loading online players...';
+  onlinePlayerCount.textContent = `0 / 99`;
 
   try {
     const res = await fetch(`${API_BASE_URL}/api/getonline`, {
@@ -21,9 +22,12 @@ async function loadOnlinePlayers() {
     const players = await res.json();
 
     onlinePlayerCount.textContent = `${players.length} / 99`;
+    onlinePlayersList.classList.remove("loading")
 
     if (players.length === 0) {
-      onlinePlayersList.innerHTML = '<li class="empty">No players online</li>';
+      onlinePlayersList.classList.add("loading")
+      onlinePlayersList.innerHTML = 'No players online';
+      onlinePlayerCount.textContent = `0 / 99`;
       return;
     }
 
@@ -45,9 +49,9 @@ async function loadOnlinePlayers() {
       onlinePlayersList.appendChild(li);
     });
   } catch (err) {
-    onlinePlayerCount.textContent = "0";
-    onlinePlayersList.innerHTML =
-      '<li class="error">Failed to load online players</li>';
+    onlinePlayersList.classList.add("loading")
+    onlinePlayerCount.textContent = `0 / 99`;
+    onlinePlayersList.innerHTML ='Failed to load online players';
   }
 }
 
@@ -69,9 +73,17 @@ document.addEventListener("DOMContentLoaded", () => {
 
   const updateButtonStates = () => {
     const maxScroll = slider.scrollWidth - slider.clientWidth;
-    prevBtn.classList.toggle("disabled", slider.scrollLeft <= 0);
-    nextBtn.classList.toggle("disabled", slider.scrollLeft >= maxScroll - 1);
+    const isScrollable = maxScroll > 1;
+
+    prevBtn.classList.toggle("active", isScrollable);
+    nextBtn.classList.toggle("active", isScrollable);
+
+    prevBtn.classList.toggle("disabled", !isScrollable || slider.scrollLeft <= 0);
+    nextBtn.classList.toggle("disabled", !isScrollable || slider.scrollLeft >= maxScroll - 1);
   };
+
+  const observer = new MutationObserver(updateButtonStates);
+  observer.observe(slider, { childList: true });
 
   prevBtn.addEventListener("click", () => {
     slider.scrollBy({ left: -getScrollAmount(), behavior: "smooth" });
@@ -86,6 +98,7 @@ document.addEventListener("DOMContentLoaded", () => {
   updateButtonStates();
 });
 
+// Leaderboard logic
 const membersToShowList = document.querySelectorAll(".member-list-item");
 const leaderboardList = document.querySelector(".leaderboard-list");
 const leaderboardTitle = document.querySelector(".leaderboard-title span");
