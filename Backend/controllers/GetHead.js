@@ -7,7 +7,7 @@ exports.getHeadBuffer = async (skinBuffer) => {
   const scale = width / 16;
 
   const headLeft = Math.round(4 * scale);
-  const headTop = 0;
+  const headTop = Math.round(1.6 * scale);
   const headWidth = Math.round(8 * scale);
   const headHeight = Math.round(8 * scale);
 
