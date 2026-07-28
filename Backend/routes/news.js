@@ -31,7 +31,7 @@ const upload = multer({
 
 router.post("/", upload.single("photo"), (req, res) => {
   try {
-    const { title, content } = req.query;
+    const { title, content } = req.body;
     if (!title || !content || !req.file) {
       return res
         .status(400)
