@@ -69,10 +69,16 @@ app.use("/api/gethead", getHeadRoutes);
 app.use("/api/GetOnline", GetOnline);
 app.use("/admin", adminRoutes);
 
+//Not found handler
+app.use((req, res, next) => {
+  res.status(404);
+  res.sendFile(path.join(__dirname, "..", "frontend", "errors", "404.html"));
+});
+
 // Error handler
 app.use((err, req, res, next) => {
   console.error("[Error] " + err.stack);
-  res.status(500).json({ error: "Something broke internally! 🛠️" });
+  res.sendFile(path.join(__dirname, "..", "frontend", "errors", "500.html"));
 });
 
 module.exports = app;
