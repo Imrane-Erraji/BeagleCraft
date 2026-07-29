@@ -1,0 +1,8 @@
+{
+  "name": "beaglecraft",
+  "private": true,
+  "scripts": {
+    "install": "npm --prefix Backend install",
+    "start": "npm --prefix Backend start"
+  }
+}
