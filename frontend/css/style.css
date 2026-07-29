@@ -500,6 +500,7 @@ footer .copyright .author-wrapper div {
 }
 #leaderboard-desc a {
   color: var(--dark-brown);
+  text-decoration: underline;
   margin-top: 30px;
 }
 
@@ -596,7 +597,23 @@ footer .copyright .author-wrapper div {
   font-family: var(--sub-font);
   color: var(--black);
   white-space: nowrap;
+  max-width: 75px;
+  text-align: center;
+  overflow: auto;
 }
+.player-name::-webkit-scrollbar {
+  width: 8px;  
+  height: 8px; 
+}
+.player-name::-webkit-scrollbar-track {
+  background: var(--white);
+  border-radius: 100px;
+}
+.player-name::-webkit-scrollbar-thumb {
+  background: var(--dark-brown);
+  border-radius: 100px;
+}
+
 
 .swipe-left-btn,
 .right-left-btn {

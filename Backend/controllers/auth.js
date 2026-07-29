@@ -23,7 +23,7 @@ exports.login = async (req, res) => {
     if (!username)
       return res.status(400).json({
         success: false,
-        message: "Username is required , please enter your ingame username .",
+        message: "Username is required , please enter your ingame username.",
       });
 
     const uuid = await GetUuid(username);
@@ -34,7 +34,7 @@ exports.login = async (req, res) => {
       return res.status(400).json({
         success: false,
         message:
-          "Username not found , this username have ever played BeagleCraft ?",
+          "Username not found , this username have ever played BeagleCraft?",
       });
     }
     JWT_SECRET;
