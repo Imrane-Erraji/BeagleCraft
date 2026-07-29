@@ -34,7 +34,7 @@ exports.login = async (req, res) => {
       return res.status(400).json({
         success: false,
         message:
-          "Username not found , this username have ever played BeagleBraft ?",
+          "Username not found , this username have ever played BeagleCraft ?",
       });
     }
     JWT_SECRET;
