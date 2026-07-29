@@ -14,9 +14,7 @@ async function getUuid(username) {
 
     const players = response.data;
 
-    const player = players.find(
-      (p) => p.name.toLowerCase() === username.toLowerCase(),
-    );
+    const player = players.find((p) => p.name === username);
 
     if (player) {
       return player.uuid;
