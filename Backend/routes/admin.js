@@ -9,7 +9,7 @@ router.get("/", checkAuth, (req, res) => {
   if (
     username === "zi4d9" ||
     username === "ImraneErr" ||
-    username === "beaglecraft"
+    username === "D3STR0Y3D547"
   ) {
     return res.sendFile(
       path.join(
