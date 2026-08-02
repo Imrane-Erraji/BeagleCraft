@@ -351,7 +351,7 @@ footer .footer-banner {
 footer .footer-banner img.footer-banner-logo-img {
   width: 130px;
   position: absolute;
-  left: -20px;
+  left: -10px;
   top: -35px;
 }
 footer .footer-banner .ip-adress-wrapper {
@@ -480,7 +480,7 @@ footer .copyright .author-wrapper div {
 
 #leaderboard-container {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+  grid-template-columns: 300px 1fr;
   grid-auto-rows: min-content;
   gap: 20px;
   font-family: var(--main-font);
@@ -507,13 +507,8 @@ footer .copyright .author-wrapper div {
   grid-column: 1/-1;
   width: 100%;
   display: grid;
-  grid-template-columns: max-content 1fr;
+  grid-template-columns: 300px 1fr;
   gap: 15px;
-}
-@media (max-width: 650px) {
-  .online-players-wrapper {
-    grid-template-columns: 1fr;
-  }
 }
 
 .online-players-number {
@@ -523,6 +518,7 @@ footer .copyright .author-wrapper div {
   padding: 20px;
   border-radius: var(--sec-border-radius);
   gap: 10px;
+  justify-content: center;
   color: var(--white);
   /* width: fit-content; */
 }
@@ -605,7 +601,7 @@ footer .copyright .author-wrapper div {
   height: 8px; 
 }
 .player-name::-webkit-scrollbar-track {
-  background: var(--white);
+  background: var(--light-brown);
   border-radius: 100px;
 }
 .player-name::-webkit-scrollbar-thumb {
@@ -730,14 +726,14 @@ footer .copyright .author-wrapper div {
   height: 100%;
   overflow-y: auto;
   list-style: none;
-  padding-right: 20px;
+  padding: 0 10px;
 }
 .leaderboard-list::-webkit-scrollbar {
   width: 12px;  
   height: 12px; 
 }
 .leaderboard-list::-webkit-scrollbar-track {
-  background: var(--white);
+  background: var(--light-brown);
   border-radius: 100px;
 }
 .leaderboard-list::-webkit-scrollbar-thumb {
@@ -763,9 +759,8 @@ footer .copyright .author-wrapper div {
   background: var(--light-brown-active);
 }
 
-/* Rank styling */
 .leaderboard-item .rank {
-  min-width: 50px;
+  width: fit-content;
   font-weight: 700;
   font-size: 1rem;
   color: var(--dark-brown);
@@ -1395,6 +1390,7 @@ ol li {
   .container {
     margin: 0 20px;
     width: auto;
+    max-width: 100%;
   }
   header {
     margin: 20px 0 0;
@@ -1423,6 +1419,15 @@ ol li {
   }
 }
 
+@media (max-width: 720px) {
+  #leaderboard-container {
+  grid-template-columns: 1fr;
+}
+  .online-players-wrapper {
+    grid-template-columns: 1fr;
+  }
+}
+
 @media (max-width: 500px) {
   .login-card-form,
   .verify-card-form,
@@ -1438,6 +1443,16 @@ ol li {
   .stats-grid {
     grid-template-columns: 1fr;
   }
+    footer .footer-banner {
+    gap: 10px;
+  }
+  footer .footer-banner .ip-adress-wrapper {
+  font-size: 1.1rem;
+  gap: 5px;
+  }
+footer .footer-banner .discord-link .discord-img {
+  width: 25px;
+}
 }
 
 @media (max-width: 480px) {
@@ -1452,16 +1467,4 @@ ol li {
   .piece-of-news-wrapper {
     width:100%;
   }
-}
-@media (max-width: 400px) {
-  footer .footer-banner {
-    gap: 10px;
-  }
-  footer .footer-banner .ip-adress-wrapper {
-  font-size: 1.1rem;
-  gap: 5px;
-  }
-footer .footer-banner .discord-link .discord-img {
-  width: 25px;
-}
 }
