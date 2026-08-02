@@ -78,6 +78,8 @@ console.log(
   process.env.SERVERTAP_KEY,
 );
 console.log("[DEBUGGER] ENVIRONMENT VARIABLES CHECK: ", dotenv);
+console.log("[DEBUGGER] location: ", process.cwd());
+console.log("[DEBUGGER] env path: ", __dirname);
 
 //Not found handler
 app.use((req, res, next) => {
