@@ -1,5 +1,5 @@
 // Imports dependencies
-require("dotenv").config();
+const dotenv = require("dotenv").config();
 const express = require("express");
 const path = require("path");
 const cors = require("cors");
@@ -68,6 +68,16 @@ app.use("/api/news", newsRoutes);
 app.use("/api/gethead", getHeadRoutes);
 app.use("/api/GetOnline", GetOnline);
 app.use("/admin", adminRoutes);
+
+// Debug
+console.log(
+  "[DEBUGGER] ENVIRONMENT: ",
+  process.env.PORT,
+  process.env.JWT_SECRET,
+  process.env.SERVERTAP_URL,
+  process.env.SERVERTAP_KEY,
+);
+console.log("[DEBUGGER] ENVIRONMENT VARIABLES CHECK: ", dotenv);
 
 //Not found handler
 app.use((req, res, next) => {
