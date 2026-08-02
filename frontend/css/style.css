@@ -803,7 +803,7 @@ footer .copyright .author-wrapper div {
 .leaderboard-item .value {
   color: var(--dark-brown);
   font-weight: 700;
-  min-width: 80px;
+  /* min-width: 80px; */
   text-align: right;
 }
 
@@ -1462,6 +1462,11 @@ footer .footer-banner .discord-link .discord-img {
   footer .footer-banner img.footer-banner-logo-img {
     display: none;
   }
+  .leaderboard-list .leaderboard-item {
+  gap: 10px;
+  font-weight: 600;
+  font-size: 0.9rem;
+}
 }
 @media (max-width: 850px) {
   .piece-of-news-wrapper {
