@@ -1334,10 +1334,11 @@ ol li {
   grid-column: 1 / -1;
   display: none;
   /* display: block; */
+  padding: 10px;
 }
 .ranks-section-wrapper.active {
-  display: none;
-  /* display: block; */
+  /* display: none; */
+  display: block;
 }
 
 .ranks-title {
