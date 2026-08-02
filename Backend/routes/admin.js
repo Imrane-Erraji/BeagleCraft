@@ -7,7 +7,7 @@ const checkAuth = require("../helpers/checkauth");
 router.get("/", checkAuth, (req, res) => {
   const { username } = req.user;
   if (
-    username === "zi4d9" ||
+    username === "ZI4D9" ||
     username === "ImraneErr" ||
     username === "D3STR0Y3D547"
   ) {
