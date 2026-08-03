@@ -57,17 +57,17 @@
 
       <div class="client-card-wrapper">
         <img src="/assets/images/tuff-client.png" alt="tuff client">
-        <button data-link="https://drive.google.com/uc?export=download&id=172eeH-Z11jZk8yTE8FtKEdHprZZiIe6Z" class="client-link btn" id="top-eagler-servers">tuff client (1.12)</button>
+        <a href="https://drive.google.com/uc?export=download&id=172eeH-Z11jZk8yTE8FtKEdHprZZiIe6Z" class="client-link btn" target="_blank" rel="noopener noreferrer" id="tuff-client">tuff client (1.12)</a>
       </div>
 
       <div class="client-card-wrapper">
         <img src="/assets/images/pixel-client.png" alt="pixel client">
-        <button data-link="https://drive.google.com/uc?export=download&id=1IMIZaNhn-8fkyEO0MH1GfsryoZ7ojKJ-" class="client-link btn" id="top-eagler-servers">pixel client (1.12)</button>
+        <a href="https://drive.google.com/uc?export=download&id=1IMIZaNhn-8fkyEO0MH1GfsryoZ7ojKJ-" class="client-link btn" target="_blank" rel="noopener noreferrer" id="pixel-client">pixel client (1.12)</a>
       </div>
 
       <div class="client-card-wrapper">
         <img src="/assets/images/resent-client.png" alt="resent client">
-        <button data-link="https://drive.google.com/uc?export=download&id=1dDAHj7eZOyhLNBlJ2xNMZeZL2XAhO6tz" class="client-link btn" id="top-eagler-servers">resent client (1.8)</button>
+        <a href="https://drive.google.com/uc?export=download&id=1dDAHj7eZOyhLNBlJ2xNMZeZL2XAhO6tz" class="client-link btn" target="_blank" rel="noopener noreferrer" id="resent-client">resent client (1.8)</a>
       </div>
 
     </main>
@@ -112,15 +112,5 @@
   </footer>
 
   <script src="/scripts/main.js"></script>
-  <script>
-    document.querySelectorAll('.client-link').forEach(item => {
-      item.addEventListener('click', function() {
-        const targetPage = this.getAttribute('data-link');
-        if (targetPage){
-          window.location.href = targetPage
-        }
-      });
-    });
-  </script>
 </body>
 </html>

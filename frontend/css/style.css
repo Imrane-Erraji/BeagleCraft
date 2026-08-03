@@ -145,6 +145,9 @@ body {
   min-height: 0;
 }
 .btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
   background-color: var(--dark-brown);
   outline: none;
   border: none;
