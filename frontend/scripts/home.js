@@ -392,10 +392,3 @@ ranksPrice.forEach(rank => {
     priceElement.textContent = rank.rankPrice;
   }
 });
-
-document.querySelectorAll('.buy-rank-btn').forEach(item => {
-  item.addEventListener('click', function(e) {
-    const targetPage = this.getAttribute('data-link');
-    window.open(targetPage, "_blank")
-  });
-});
