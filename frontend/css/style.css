@@ -520,18 +520,17 @@ footer .copyright .author-wrapper div {
   gap: 10px;
   justify-content: center;
   color: var(--white);
-  /* width: fit-content; */
 }
 .online-players-number div {
   display: flex;
   flex-direction: column;
   align-items: center;
-  font-size: 1.1rem;
+  font-size: 1.2rem;
   font-family: var(--sub-font);
   text-transform: uppercase;
 }
 .online-players-number i {
-  font-size: 2.7rem;
+  font-size: 3.3rem;
 }
 .online-players-number span {
   font-size: 1.1rem;
@@ -594,7 +593,8 @@ footer .copyright .author-wrapper div {
   white-space: nowrap;
   max-width: 75px;
   text-align: center;
-  overflow: auto;
+    overflow: hidden;
+    text-overflow: ellipsis;
 }
 .player-name::-webkit-scrollbar {
   width: 8px;  
@@ -803,7 +803,6 @@ footer .copyright .author-wrapper div {
 .leaderboard-item .value {
   color: var(--dark-brown);
   font-weight: 700;
-  /* min-width: 80px; */
   text-align: right;
 }
 
@@ -1186,12 +1185,10 @@ ol li {
   border-radius: var(--border-radius);
   box-shadow: var(--box-shadow);
   display: none;
-  /* display: flex; */
   flex-direction: column;
   align-self: stretch;
 }
 .stats-wrapper.active {
-  /* display: none; */
   display: flex;
 }
 .stats-wrapper .stats-title {
@@ -1245,7 +1242,6 @@ ol li {
   flex-direction: column;
   align-self: stretch;
   display: none;
-  /* display: grid; */
   grid-template-columns: 1fr 1fr;
 }
 @keyframes shiftLight {
@@ -1257,7 +1253,6 @@ ol li {
   }
 }
 .player-info-wrapper.active {
-  /* display: none; */
   display: grid;
 }
 .player-info-wrapper #player-username {
@@ -1333,12 +1328,10 @@ ol li {
 .ranks-section-wrapper {
   grid-column: 1 / -1;
   display: none;
-  /* display: block; */
   padding: 10px;
 }
 .ranks-section-wrapper.active {
-  /* display: none; */
-  display: block;
+   display: block;
 }
 
 .ranks-title {
