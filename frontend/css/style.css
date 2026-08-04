@@ -1464,6 +1464,10 @@ footer .footer-banner .discord-link .discord-img {
   font-weight: 600;
   font-size: 0.9rem;
 }
+  .not-allowed-things-wrapper ol,
+  .allowed-things-wrapper ol {
+    column-count: 1;
+  }
 }
 @media (max-width: 850px) {
   .piece-of-news-wrapper {
