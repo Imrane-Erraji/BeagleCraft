@@ -19,12 +19,102 @@
   const contentError = document.getElementById("contentError");
   const photoError = document.getElementById("photoError");
 
-  const API_URL = "/api/news"; 
+  const API_URL = "/api/news";
+  const newsTableBody = document.getElementById("newsTableBody");
   const MAX_FILE_SIZE = 10 * 1024 * 1024; // 10MB
-  const ALLOWED_TYPES = ["image/jpeg", "image/png"]; 
+  const ALLOWED_TYPES = ["image/jpeg", "image/png"];
   const MIN_ASPECT_RATIO = 1.2;
 
   let selectedFile = null;
+
+  function escapeHtml(value) {
+    return String(value)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
+  }
+
+  function formatDate(value) {
+    const date = new Date(value);
+    if (Number.isNaN(date.getTime())) return "-";
+    return new Intl.DateTimeFormat("en-US", {
+      month: "short",
+      day: "numeric",
+      year: "numeric",
+    }).format(date);
+  }
+
+  async function loadNewsTable() {
+    newsTableBody.innerHTML = '<tr><td colspan="5" class="loading-row">Loading...</td></tr>';
+
+    try {
+      const response = await fetch(API_URL);
+      if (!response.ok) throw new Error("Failed to fetch news");
+
+      const newsItems = await response.json();
+      if (!Array.isArray(newsItems) || newsItems.length === 0) {
+        newsTableBody.innerHTML = '<tr><td colspan="5" class="empty-state">No news yet.</td></tr>';
+        return;
+      }
+
+      newsTableBody.innerHTML = newsItems
+        .map((item, index) => {
+          const deleteButton =
+            index === 0
+              ? `<button class="row-action-btn delete" data-id="${escapeHtml(item.id)}">Delete</button>`
+              : "";
+
+          return `
+            <tr data-id="${escapeHtml(item.id)}">
+              <td class="col-photo">
+                <img src="${escapeHtml(item.photo)}" alt="${escapeHtml(item.title)}" />
+              </td>
+              <td class="col-title">${escapeHtml(item.title)}</td>
+              <td class="col-content">${escapeHtml(item.content)}</td>
+              <td>${formatDate(item.date)}</td>
+              <td class="col-actions">${deleteButton}</td>
+            </tr>
+          `;
+        })
+        .join("");
+    } catch (error) {
+      console.error(error);
+      newsTableBody.innerHTML = '<tr><td colspan="5" class="empty-state">Unable to load news at this time.</td></tr>';
+    }
+  }
+
+  newsTableBody.addEventListener("click", async (event) => {
+    const deleteButton = event.target.closest("button.delete");
+    if (!deleteButton) return;
+
+    const id = deleteButton.dataset.id;
+    if (!id) return;
+
+    if (!confirm("Delete the latest news item?")) return;
+
+    deleteButton.disabled = true;
+
+    try {
+      const response = await fetch(`${API_URL}/${id}`, {
+        method: "DELETE",
+      });
+      const data = await response.json();
+
+      if (response.ok && data.success) {
+        showToast(data.Message || data.message || "News deleted successfully!", "success");
+        await loadNewsTable();
+      } else {
+        showToast(data.Message || data.message || "Unable to delete news.", "error");
+        deleteButton.disabled = false;
+      }
+    } catch (error) {
+      console.error(error);
+      showToast("Delete request failed. Please try again.", "error");
+      deleteButton.disabled = false;
+    }
+  });
 
   // ─────────────────────────────────────
   // Toast helper
@@ -345,4 +435,5 @@
   });
 
   titleInput.focus();
+  loadNewsTable();
 })();

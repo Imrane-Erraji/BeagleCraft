@@ -231,6 +231,7 @@ function renderStats(s, username) {
   setStatValue("stat-balance", s.balance);
   setStatValue("stat-distance", s.distance);
   setStatValue("stat-playtime", s.playtime);
+  setStatValue("player-rank", s.rank);
   
   // Display player skin
   const skinView = document.querySelector(".skin-view");
