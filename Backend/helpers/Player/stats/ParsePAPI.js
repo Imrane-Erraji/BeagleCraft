@@ -19,7 +19,7 @@ module.exports = async (uuid, placeholder) => {
     return response.data;
   } catch (error) {
     const errorMsg = error.response?.data || error.message;
-    console.error(`[ERROR] Servertap API error: `);
+    console.error(`[ERROR] Servertap API error: ${errorMsg}`);
     return "0";
   }
 };

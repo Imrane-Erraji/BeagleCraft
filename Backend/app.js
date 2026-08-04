@@ -15,6 +15,7 @@ const newsRoutes = require("./routes/news");
 const getHeadRoutes = require("./routes/GetHead");
 const GetOnline = require("./routes/GetOnline");
 const adminRoutes = require("./routes/admin");
+const GetRank = require("./routes/GetRank");
 
 // Imports middleware
 const limiter = ratelimiter({
@@ -68,6 +69,7 @@ app.use("/api/news", newsRoutes);
 app.use("/api/gethead", getHeadRoutes);
 app.use("/api/GetOnline", GetOnline);
 app.use("/admin", adminRoutes);
+app.use("/api/GetRank", GetRank);
 
 // Debug
 console.log(

@@ -87,4 +87,18 @@ router.get("/:id", (req, res) => {
   }
 });
 
+router.delete("/:id", (req, res) => {
+  try {
+    const { id } = req.params;
+    const newsItem = db.get(id);
+    if (!newsItem) {
+      return res.status(404).json({ success: false, Message: "not found !" });
+    }
+    db.delete(id);
+    res.json({ success: true, Message: "news deleted successfully !" });
+  } catch (err) {
+    res.status(500).json({ success: false, Message: "something went wrong !" });
+  }
+});
+
 module.exports = router;

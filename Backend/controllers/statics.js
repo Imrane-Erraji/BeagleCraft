@@ -43,6 +43,7 @@ module.exports = async (req, res) => {
       aviate,
       walk,
       timeSinceDeath,
+      rank,
     ] = await Promise.all([
       parse(uuid, "%statistic_minutes_played%"),
       parse(uuid, "%statistic_player_kills%"),
@@ -55,6 +56,7 @@ module.exports = async (req, res) => {
       parse(uuid, "%statistic_aviate_one_cm%"),
       parse(uuid, "%statistic_walk_one_cm%"),
       parse(uuid, "%statistic_minutes_since_death%"),
+      parse(uuid, "%vault_rank%"),
     ]);
 
     const numericDeaths = Number(deaths) || 0;
@@ -72,6 +74,7 @@ module.exports = async (req, res) => {
       data: {
         username,
         uuid,
+        rank,
         skin: `/uploads/Skins/${uuid}.png`,
         kills: numericKills,
         deaths: numericDeaths,
