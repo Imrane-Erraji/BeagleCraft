@@ -386,10 +386,10 @@ let ranksPrice = [
   {rankName: "mvp-plus", rankPrice: "$29.99"}
 ]
 
-ranksPrice.forEach(rank => {
-  const priceElement = document.getElementById(`${rank.rankName}-rank-price`);
+// ranksPrice.forEach(rank => {
+//   const priceElement = document.getElementById(`${rank.rankName}-rank-price`);
   
-  if (priceElement) {
-    priceElement.textContent = rank.rankPrice;
-  }
-});
+//   if (priceElement) {
+//     priceElement.textContent = rank.rankPrice;
+//   }
+// });

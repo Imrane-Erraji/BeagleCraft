@@ -431,8 +431,12 @@ footer .copyright .author-wrapper div {
   gap: 20px;
   align-items: stretch;
 }
-.piece-of-news-wrapper:first-child{
-  grid-column: 1 /-1;
+.piece-of-news-wrapper:first-child {
+  grid-column: 1 / -1;
+}
+
+.piece-of-news-wrapper:nth-child(2):last-child {
+  grid-column: 1 / -1;
 }
 .news-error{
   font-family: var(--main-font);
@@ -458,6 +462,8 @@ footer .copyright .author-wrapper div {
   max-width: 100%;
 }
 .piece-of-news-wrapper div{
+  display: flex;
+  justify-content: space-between;
   font-family: var(--main-font);
   font-size: 1.3rem;
   font-weight: 800;
@@ -465,6 +471,12 @@ footer .copyright .author-wrapper div {
   margin-bottom: 15px;
   padding: 10px;
   text-transform: capitalize;
+}
+.piece-of-news-wrapper span{
+  font-family: var(--main-font);
+  font-size: 1rem;
+  font-weight: 500;
+  color: var(--black);
 }
 .piece-of-news-wrapper img{
   border-radius: var(--sec-border-radius);
