@@ -37,12 +37,14 @@ async function loadOnlinePlayers() {
       const li = document.createElement("li");
       const head = document.createElement("div");
       const name = document.createElement("div");
+      const nameSpan = document.createElement("span");
 
       head.className = "player-head";
       head.style.backgroundImage = `url('${API_BASE_URL}/api/gethead/${player.uuid}')`;
 
       name.className = "player-name";
-      name.textContent = player.username || "Unknown";
+      name.append(nameSpan);
+      nameSpan.textContent = player.username || "Unknown";
 
       li.appendChild(head);
       li.appendChild(name);

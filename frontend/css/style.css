@@ -565,7 +565,7 @@ footer .copyright .author-wrapper div {
 
 .online-players {
   display: flex;
-  gap: 22px;
+  gap: 17px;
   list-style: none;
   padding: 0;
   margin: 0;
@@ -606,11 +606,27 @@ footer .copyright .author-wrapper div {
   font-family: var(--sub-font);
   color: var(--black);
   white-space: nowrap;
-  max-width: 75px;
+  width: 75px;
   text-align: center;
-    overflow: hidden;
-    text-overflow: ellipsis;
+  overflow: hidden;
 }
+
+.player-name span {
+  display: inline-block;
+  animation: scroll-player-name 8s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite alternate;
+  will-change: transform;
+}
+
+/* Smart Ping-Pong Keyframe */
+@keyframes scroll-player-name {
+  0%, 25% {
+    transform: translateX(0);                           
+  }
+  75%, 100% {
+    transform: translateX(min(0px, calc(-100% + 75px))); 
+  }
+}
+
 .player-name::-webkit-scrollbar {
   width: 8px;  
   height: 8px; 
@@ -768,10 +784,6 @@ footer .copyright .author-wrapper div {
   font-weight: 700;
   font-size: 1.1rem;
   transition: background-color 0.2s ease;
-}
-
-.leaderboard-list .leaderboard-item:hover {
-  background: var(--light-brown-active);
 }
 
 .leaderboard-item .rank {
