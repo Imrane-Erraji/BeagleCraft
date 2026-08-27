@@ -6,6 +6,12 @@ const verticalNavListWrapper = document.querySelector(".vertical-nav-list-wrappe
 const verticalListOpenBtn = document.querySelector(".vertical-nav-open-btn");
 const verticalListCloseBtn = document.querySelector(".vertical-nav-close-btn");
 
+function setVerticalNavState(isOpen) {
+  verticalNavListWrapper.classList.toggle("active", isOpen);
+  blurDiv.classList.toggle("active", isOpen);
+  document.body.classList.toggle("no-scroll", isOpen);
+}
+
 function isLoggedIn() {
   const label = homeBtn?.textContent.trim();
   return !!label && label !== "login now";
@@ -81,19 +87,17 @@ if (!document.getElementById("home-container")) {
   refreshHomeBtnText();
 }
 
-verticalListOpenBtn.addEventListener("click", ()=>{
-  verticalNavListWrapper.classList.toggle("active")
-  blurDiv.classList.toggle("active")
-})
-verticalListCloseBtn.addEventListener("click", ()=>{
-  blurDiv.classList.toggle("active")
-  verticalNavListWrapper.classList.toggle("active")
-})
+verticalListOpenBtn.addEventListener("click", () => {
+  setVerticalNavState(true);
+});
+
+verticalListCloseBtn.addEventListener("click", () => {
+  setVerticalNavState(false);
+});
 
 blurDiv.addEventListener("click", (event) => {
   if (!verticalNavListWrapper.contains(event.target) && !verticalListOpenBtn.contains(event.target)) {
-    verticalNavListWrapper.classList.remove("active")
-    blurDiv.classList.remove("active")
+    setVerticalNavState(false);
   }
 });
 
